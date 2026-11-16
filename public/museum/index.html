@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+    <title>AdsByNJ — The Work, as a museum</title>
+    <meta name="description" content="Walk through the AdsByNJ studio — a bright brutalist museum of the work." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <style>
+      :root{ --ink:#f2ede2; --dim:rgba(242,237,226,.55); --acc:#e0592b; }
+      *{margin:0;padding:0;box-sizing:border-box}
+      html,body{height:100%;background:#e9e4d9;color:var(--ink);
+        font-family:"DM Mono",ui-monospace,monospace;overflow:hidden;cursor:default}
+      #app{position:fixed;inset:0}
+      canvas{display:block}
+
+      #load{position:fixed;inset:0;z-index:40;background:#0a0a0a;display:flex;
+        flex-direction:column;align-items:center;justify-content:center;gap:34px;transition:opacity 1s ease}
+      #load.gone{opacity:0;pointer-events:none}
+      .load-nj{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:40px;letter-spacing:-.03em}
+      .load-nj b{color:var(--acc)}
+      .load-title{font-size:11px;letter-spacing:.42em;text-transform:uppercase;color:var(--dim)}
+      .bars{display:grid;gap:12px;width:min(340px,74vw)}
+      .bar{display:grid;grid-template-columns:88px 1fr;gap:14px;align-items:center;font-size:9px;letter-spacing:.28em;text-transform:uppercase;color:var(--dim)}
+      .bar .t{width:100%;height:2px;background:rgba(242,237,226,.12);overflow:hidden}
+      .bar .t i{display:block;height:100%;width:0;background:var(--ink);transition:width .5s ease}
+      #enter{margin-top:8px;font-family:"Bricolage Grotesque",sans-serif;font-weight:700;font-size:15px;
+        letter-spacing:.28em;text-transform:uppercase;border:1px solid var(--ink);border-radius:100px;
+        padding:15px 34px;color:var(--ink);background:transparent;cursor:pointer;opacity:0;transform:translateY(8px);
+        transition:opacity .6s ease,transform .6s ease,background .3s,color .3s}
+      #enter.ready{opacity:1;transform:none}
+      #enter:hover{background:var(--ink);color:#0a0a0a}
+      #load .exit{position:absolute;top:22px;left:26px;font-size:10px;letter-spacing:.26em;text-transform:uppercase;color:var(--dim);text-decoration:none}
+      #load .exit:hover{color:var(--ink)}
+
+      .ui{position:fixed;inset:0;z-index:20;pointer-events:none;opacity:0;transition:opacity 1s ease}
+      .ui.on{opacity:1}
+      .nj{position:absolute;top:22px;left:26px;font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:20px;letter-spacing:-.03em;color:#17140f;pointer-events:auto}
+      .nj b{color:var(--acc)}
+      .exitlink{position:absolute;top:26px;left:120px;font-size:9px;letter-spacing:.24em;text-transform:uppercase;color:#5a544a;pointer-events:auto;text-decoration:none}
+      .exitlink:hover{color:#17140f}
+      .zone{position:absolute;bottom:26px;left:26px;font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:#5a544a}
+      .sound{position:absolute;top:24px;right:26px;font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:#5a544a;pointer-events:auto;cursor:pointer}
+      .cross{position:absolute;left:50%;top:50%;width:5px;height:5px;margin:-2.5px 0 0 -2.5px;border-radius:50%;
+        background:rgba(20,18,15,.55);transition:transform .2s,background .2s}
+      .cross.hot{transform:scale(2.4);background:var(--acc)}
+      .prompt{position:absolute;left:50%;top:calc(50% + 26px);transform:translateX(-50%);font-size:10px;
+        letter-spacing:.24em;text-transform:uppercase;color:#17140f;opacity:0;transition:opacity .25s;white-space:nowrap;
+        background:rgba(242,237,226,.7);padding:6px 12px;border:1px solid rgba(20,18,15,.2)}
+      .prompt.on{opacity:1}
+      .hint{position:absolute;bottom:26px;right:26px;display:flex;gap:20px;font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:#5a544a;transition:opacity .8s ease}
+      .hint b{color:#17140f;font-weight:500}
+      .hint.gone{opacity:0}
+
+      #resume{position:fixed;inset:0;z-index:30;display:none;align-items:center;justify-content:center;
+        background:rgba(233,228,217,.5);backdrop-filter:blur(3px);cursor:pointer}
+      #resume.show{display:flex}
+      #resume span{font-size:11px;letter-spacing:.34em;text-transform:uppercase;color:#5a544a}
+
+      #contact{position:fixed;inset:0;z-index:25;background:#f4f0e7;color:#141210;display:none;
+        flex-direction:column;align-items:center;justify-content:center;gap:26px;opacity:0;transition:opacity 1.2s ease;text-align:center;padding:24px}
+      #contact.show{display:flex}
+      #contact.vis{opacity:1}
+      #contact .k{font-size:11px;letter-spacing:.4em;text-transform:uppercase;color:#6a655c}
+      #contact h2{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:clamp(38px,8vw,104px);letter-spacing:-.04em;line-height:.9;text-transform:uppercase}
+      #contact a{font-family:"Bricolage Grotesque",sans-serif;font-weight:700;font-size:clamp(20px,3vw,34px);color:#141210;text-decoration:none;border-bottom:2px solid var(--acc)}
+      #contact .back{font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:#6a655c;cursor:pointer;pointer-events:auto;margin-top:10px}
+    </style>
+  </head>
+  <body>
+    <div id="app"><canvas id="scene"></canvas></div>
+
+    <div class="ui" id="ui">
+      <a class="nj" href="/">ads<b>by</b>nj</a>
+      <a class="exitlink" href="/">← exit museum</a>
+      <div class="sound" id="sound">Sound off</div>
+      <div class="zone" id="zone">Entrance</div>
+      <div class="cross" id="cross"></div>
+      <div class="prompt" id="prompt"></div>
+      <div class="hint" id="hint"><span><b>WASD</b> Move</span><span><b>Mouse</b> Look</span><span><b>Shift</b> Run</span><span><b>E</b> Interact</span></div>
+    </div>
+
+    <div id="resume"><span>Click to look around</span></div>
+
+    <div id="contact">
+      <div class="k">Make something</div>
+      <h2>Have something<br>worth making?</h2>
+      <a href="mailto:hello@adsbynj.com">hello@adsbynj.com</a>
+      <div class="back" id="contactBack">← back into the museum</div>
+    </div>
+
+    <div id="load">
+      <a class="exit" href="/">← back to adsbynj</a>
+      <div class="load-nj">ads<b>by</b>nj</div>
+      <div class="load-title">The work · as a museum</div>
+      <div class="bars">
+        <div class="bar"><span>Architecture</span><span class="t"><i data-b="arch"></i></span></div>
+        <div class="bar"><span>Light</span><span class="t"><i data-b="light"></i></span></div>
+        <div class="bar"><span>Work</span><span class="t"><i data-b="work"></i></span></div>
+        <div class="bar"><span>Sound</span><span class="t"><i data-b="sound"></i></span></div>
+      </div>
+      <button id="enter">Enter the museum</button>
+    </div>
+
+    <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js","three/examples/jsm/":"https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"}}</script>
+    <script type="module" src="/museum/main.js"></script>
+  </body>
+</html>
