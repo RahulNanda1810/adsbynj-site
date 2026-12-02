@@ -1,6 +1,7 @@
 "use client"
 import { useState } from "react"
 import { Stroke } from "@/components/stroke"
+import { site } from "@/data/site"
 import { budgets, serviceOptions, timelines, validateEnquiry, type Enquiry, type EnquiryErrors } from "@/data/enquiry"
 
 type Form = Enquiry
@@ -78,7 +79,7 @@ export function ContactForm() {
 
       {failed && (
         <p className="col-span-12 rounded-[14px] border border-red px-5 py-4 text-sm" role="alert">
-          Sorry — your enquiry didn&apos;t go through. Please try again, or email us directly at <a className="link-u font-semibold" href="mailto:hello@adsbynj.com">hello@adsbynj.com</a>.
+          Sorry — your enquiry didn&apos;t go through. Please try again, or email us directly at <a className="link-u font-semibold" href={`mailto:${site.email}`}>{site.email}</a>.
         </p>
       )}
 

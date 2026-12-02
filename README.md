@@ -44,7 +44,7 @@ public/museum/           the 3D walk-through museum (static Three.js, served at 
 
 - Portfolio brands are **speculative concept projects** and are labelled as such on every case study and in the footer.
 - No invented metrics, awards, client logos or testimonials. Testimonials are attributed by role only.
-- Studio email is `hello@adsbynj.com` in `src/data/site.ts` — change it there once.
+- Studio email is `hello@adsbynj.in` in `src/data/site.ts` — change it there once.
 
 ## What needs production integration
 

@@ -3,8 +3,8 @@ export const site = {
   tagline: "Independent Creative Agency",
   statement: "We make brands impossible to ignore.",
   support: "Strategy. Branding. Advertising. Design. Digital. Content. Technology.",
-  email: "hello@adsbynj.com", // TODO: replace with the live inbox before launch
-  url: "https://adsbynj.com",
+  email: "hello@adsbynj.in",
+  url: "https://adsbynj.in",
   social: [
     { label: "Instagram", href: "https://instagram.com/adsbynj" },
     { label: "LinkedIn", href: "https://www.linkedin.com/in/adsbynj" },
