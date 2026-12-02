@@ -26,7 +26,7 @@ export default async function CaseStudy({ params }: Params) {
   return (
     <>
       {/* campaign-universe hero: the whole atmosphere takes the project's palette */}
-      <header className="relative overflow-hidden pt-[var(--nav-h)]" style={{ background: p.theme.bg, color: p.theme.fg }}>
+      <header className="relative isolate overflow-hidden pt-[var(--nav-h)]" style={{ background: p.theme.bg, color: p.theme.fg }}>
         <div className="wrap grid min-h-[92svh] grid-cols-12 gap-x-4 pb-12 pt-10">
           <div className="cq col-span-12 flex flex-col justify-end md:col-span-6">
             <Link href="/work" className="link-u mb-10 inline-block text-sm font-semibold opacity-80">← All work</Link>
@@ -43,7 +43,7 @@ export default async function CaseStudy({ params }: Params) {
             </Reveal>
           </div>
         </div>
-        <Stroke className="pointer-events-none absolute -left-6 bottom-6 h-24 w-56" color={p.theme.accent} />
+        <Stroke className="pointer-events-none absolute -left-6 bottom-6 -z-10 h-24 w-56 opacity-60" color={p.theme.accent} />
       </header>
 
       <section className="sec">

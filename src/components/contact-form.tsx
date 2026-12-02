@@ -37,12 +37,13 @@ export function ContactForm() {
 
   if (state === "done") {
     return (
-      <div className="dark relative overflow-hidden rounded-[22px] p-10 md:p-16" role="status" aria-live="polite">
+      <div className="dark relative isolate overflow-hidden rounded-[22px] p-8 md:p-16" role="status" aria-live="polite">
+        {/* Signature stroke sits behind the copy as a soft graphic, never on top of the words. */}
+        <Stroke className="pointer-events-none absolute -right-10 top-4 -z-10 h-24 w-56 rotate-12 opacity-35 md:-right-8 md:top-6 md:h-28 md:w-64 md:opacity-50" onScroll={false} />
         <p className="eyebrow mb-5">Received</p>
         <h2 className="display h-md">Thanks, {f.name.split(" ")[0]}.<br /><em className="serif-i text-red">We&apos;re on it.</em></h2>
         <p className="mt-6 max-w-md opacity-80">We&apos;ll reply to {f.email} within two working days. In the meantime, walk the museum or have a look at the work.</p>
-        <div className="mt-8 flex gap-3"><a href="/work" className="btn cream">See the work</a><a href="/museum" className="btn ghost border-cream text-cream">Enter the museum</a></div>
-        <Stroke className="absolute -right-8 top-6 h-28 w-64 rotate-12" onScroll={false} />
+        <div className="mt-8 flex flex-wrap gap-3"><a href="/work" className="btn cream">See the work</a><a href="/museum" className="btn ghost border-cream text-cream">Enter the museum</a></div>
       </div>
     )
   }
