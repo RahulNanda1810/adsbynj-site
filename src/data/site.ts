@@ -4,7 +4,7 @@ export const site = {
   statement: "We make brands impossible to ignore.",
   support: "Strategy. Branding. Advertising. Design. Digital. Content. Technology.",
   email: "hello@adsbynj.in",
-  url: "https://adsbynj.in",
+  url: "https://www.adsbynj.in",
   social: [
     { label: "Instagram", href: "https://instagram.com/adsbynj" },
     { label: "LinkedIn", href: "https://www.linkedin.com/in/adsbynj" },
