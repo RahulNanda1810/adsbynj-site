@@ -30,7 +30,7 @@ export default async function IndustryPage({ params }: Params) {
         <div className="wrap grid grid-cols-12 gap-x-4 gap-y-8 pb-16 pt-14 md:min-h-[80svh] md:pt-24">
           <div className="cq col-span-12 flex flex-col justify-end lg:col-span-6">
             <Link href="/industries" className="link-u mb-8 inline-block text-sm font-semibold opacity-80">← All industries</Link>
-            <p className="eyebrow mb-5">Industry</p>
+            <p className="eyebrow on-color mb-5">Industry</p>
             <Reveal kind="lines"><h1 className="display h-fit"><span className="mask"><span>{i.name}</span></span></h1></Reveal>
             <p className="lede mt-8">{i.intro}</p>
           </div>

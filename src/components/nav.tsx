@@ -4,6 +4,7 @@ import Link from "next/link"
 import Image from "next/image"
 import { usePathname } from "next/navigation"
 import { gsap } from "gsap"
+import { motionOff } from "@/components/motion"
 import { site } from "@/data/site"
 import { featuredProjects } from "@/data/projects"
 import { Wordmark } from "@/components/wordmark"
@@ -26,25 +27,32 @@ export function Nav() {
 
   useEffect(() => { setOpen(false) }, [pathname])
 
+  const mounted = useRef(false)
   useEffect(() => {
     const el = menuRef.current
     if (!el) return
     const lenis = window.__lenis
+    const items = el.querySelectorAll(".mn-item"), side = el.querySelectorAll(".mn-side")
+    // Stop any open/close still in flight, so a late "hide" can never fire after the menu reopens.
+    gsap.killTweensOf([el, items, side])
     if (open) {
       lenis?.stop()
       document.body.style.overflow = "hidden"
-      const tl = gsap.timeline()
-      tl.set(el, { display: "grid" })
+      gsap.set(el, { display: "grid" })
+      el.scrollTop = 0
+      if (motionOff()) { gsap.set(el, { clipPath: "inset(0 0 0% 0)" }); gsap.set([items, side], { clearProps: "transform,opacity" }); return }
+      gsap.timeline()
         .fromTo(el, { clipPath: "inset(0 0 100% 0)" }, { clipPath: "inset(0 0 0% 0)", duration: .6, ease: "power4.inOut" })
-        .fromTo(el.querySelectorAll(".mn-item"), { yPercent: 110 }, { yPercent: 0, duration: .8, ease: "power4.out", stagger: .06 }, "-=.25")
-        .fromTo(el.querySelectorAll(".mn-side"), { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: .6, ease: "power3.out", stagger: .08 }, "-=.5")
-      return () => { tl.kill() }
+        .fromTo(items, { yPercent: 110 }, { yPercent: 0, duration: .8, ease: "power4.out", stagger: .06 }, "-=.25")
+        .fromTo(side, { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: .6, ease: "power3.out", stagger: .08 }, "-=.5")
     } else {
       document.body.style.overflow = ""
       lenis?.start()
-      gsap.to(el, { clipPath: "inset(0 0 100% 0)", duration: .5, ease: "power4.inOut", onComplete: () => gsap.set(el, { display: "none" }) })
+      if (!mounted.current || motionOff()) { gsap.set(el, { display: "none", clipPath: "inset(0 0 100% 0)" }); return }
+      gsap.to(el, { clipPath: "inset(0 0 100% 0)", duration: .5, ease: "power4.inOut", onComplete: () => { gsap.set(el, { display: "none" }) } })
     }
   }, [open])
+  useEffect(() => { mounted.current = true }, [])
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") setOpen(false) }
@@ -56,7 +64,7 @@ export function Nav() {
     <>
       <header
         className={`fixed inset-x-0 top-0 z-[900] transition-[background,backdrop-filter,box-shadow] duration-500 ${solid && !open ? "backdrop-blur-md shadow-[0_1px_0_var(--line)]" : ""}`}
-        style={{ height: "var(--nav-h)", background: solid && !open ? (onDark ? "rgba(23,23,23,.78)" : "rgba(243,238,227,.82)") : "transparent", color: open ? "var(--cream)" : onDark ? "var(--cream)" : "var(--ink)" }}
+        style={{ height: "calc(var(--nav-h) + env(safe-area-inset-top))", paddingTop: "env(safe-area-inset-top)", background: solid && !open ? (onDark ? "rgba(23,23,23,.78)" : "rgba(243,238,227,.82)") : "transparent", color: open ? "var(--cream)" : onDark ? "var(--cream)" : "var(--ink)" }}
       >
         <div className="wrap flex h-full items-center justify-between gap-6">
           <Link href="/" aria-label="ADSBYNJ home" data-cursor="Home" className="relative z-10">
@@ -91,13 +99,13 @@ export function Nav() {
       </header>
 
       {/* Full-screen editorial menu — unfolds like a poster */}
-      <div id="menu" ref={menuRef} className="dark fixed inset-0 z-[850] hidden grid-cols-12 gap-6 overflow-hidden px-[var(--gutter)] pb-10 pt-[calc(var(--nav-h)+2rem)]" style={{ clipPath: "inset(0 0 100% 0)" }} aria-hidden={!open}>
-        <nav aria-label="Menu" className="col-span-12 flex flex-col justify-center lg:col-span-7">
+      <div id="menu" ref={menuRef} data-lenis-prevent className="dark fixed inset-0 z-[850] hidden grid-cols-12 grid-rows-[1fr_auto] gap-6 lg:grid-rows-1 overflow-y-auto overscroll-contain px-[var(--gutter)] pb-[calc(2rem+env(safe-area-inset-bottom))] pt-[calc(var(--nav-h)+1.5rem)]" style={{ clipPath: "inset(0 0 100% 0)" }} aria-hidden={!open}>
+        <nav aria-label="Menu" className="col-span-12 flex flex-col justify-center self-center lg:col-span-7">
           {[{ label: "Home", href: "/" }, ...site.nav, { label: "Contact", href: "/contact" }].map((n, i) => (
             <span key={n.href} className="mask">
               <Link
                 href={n.href} onMouseEnter={() => setPreview(i % featuredProjects.length)}
-                className="mn-item display group flex items-baseline gap-5 py-1 text-[clamp(2.6rem,8.5vw,7.4rem)] transition-colors hover:text-red"
+                className="mn-item display group flex items-baseline gap-4 py-[.06em] text-[clamp(2.1rem,min(8vw,9.2svh),7rem)] transition-colors hover:text-red md:gap-5"
                 data-cursor="Go"
               >
                 <span className="mono -translate-y-[1.5em] text-[.6rem] opacity-50">0{i + 1}</span>
@@ -108,8 +116,8 @@ export function Nav() {
           ))}
         </nav>
 
-        <aside className="col-span-12 hidden flex-col justify-between lg:col-span-5 lg:flex">
-          <div className="mn-side relative ml-auto aspect-[4/5] w-[min(34vw,420px)] overflow-hidden">
+        <aside className="col-span-12 hidden flex-col justify-center gap-8 self-center lg:col-span-5 lg:flex">
+          <div className="mn-side relative ml-auto aspect-[4/5] w-[min(30vw,380px,52svh)] overflow-hidden">
             {featuredProjects.map((p, i) => (
               <Image key={p.slug} src={p.hero.src} alt="" fill sizes="34vw" className={`object-cover transition-all duration-700 [transition-timing-function:var(--ease)] ${preview === i ? "scale-100 opacity-100" : "scale-110 opacity-0"}`} />
             ))}
@@ -117,13 +125,13 @@ export function Nav() {
               {featuredProjects[preview].mark} · {featuredProjects[preview].industry}
             </span>
           </div>
-          <div className="mn-side grid grid-cols-2 gap-8 pt-8 text-sm">
+          <div className="mn-side ml-auto grid w-[min(30vw,380px,52svh)] grid-cols-1 gap-5 text-sm">
             <div>
-              <p className="eyebrow bare mb-3 opacity-60">Start a project</p>
+              <p className="eyebrow bare mb-2 flex opacity-60">Start a project</p>
               <a href={`mailto:${site.email}`} className="link-u text-lg font-semibold">{site.email}</a>
             </div>
             <div>
-              <p className="eyebrow bare mb-3 opacity-60">Follow</p>
+              <p className="eyebrow bare mb-2 flex opacity-60">Follow</p>
               <ul className="flex flex-wrap gap-x-4 gap-y-1">
                 {site.social.map((s) => <li key={s.label}><a className="link-u" href={s.href} target="_blank" rel="noreferrer">{s.label}</a></li>)}
               </ul>

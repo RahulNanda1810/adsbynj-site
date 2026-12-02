@@ -30,7 +30,7 @@ export default async function CaseStudy({ params }: Params) {
         <div className="wrap grid min-h-[92svh] grid-cols-12 gap-x-4 pb-12 pt-10">
           <div className="cq col-span-12 flex flex-col justify-end md:col-span-6">
             <Link href="/work" className="link-u mb-10 inline-block text-sm font-semibold opacity-80">← All work</Link>
-            <p className="eyebrow mb-5" style={{ color: "inherit" }}>{p.industry} · {p.year}</p>
+            <p className="eyebrow on-color mb-5">{p.industry} · {p.year}</p>
             <Reveal kind="lines"><h1 className="display h-fit-lg"><span className="mask"><span>{p.mark}</span></span></h1></Reveal>
             <p className="serif-i mt-4 text-[clamp(1.6rem,3vw,2.8rem)]">{p.tagline}</p>
             <ul className="mt-8 flex flex-wrap gap-2">

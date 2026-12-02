@@ -21,7 +21,7 @@ export function WorkGrid() {
         </div>
         <label className="relative block md:w-64">
           <span className="sr-only">Search projects</span>
-          <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search projects…" className="w-full border-b border-[color:var(--line)] bg-transparent py-2 pr-8 text-sm outline-none focus:border-red" />
+          <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search projects…" className="w-full border-b border-[color:var(--line)] bg-transparent py-2 pr-8 text-base outline-none focus:border-red md:text-sm" />
           <span className="pointer-events-none absolute right-0 top-2 text-sm opacity-50">⌕</span>
         </label>
       </div>

@@ -83,7 +83,7 @@ body::before {
 
 @layer components {
 /* ───────────────────────────── layout helpers ───────────────────────────── */
-.wrap { width: 100%; padding-inline: var(--gutter); margin-inline: auto; max-width: 1680px; }
+.wrap { width: 100%; padding-inline: max(var(--gutter), env(safe-area-inset-left)) max(var(--gutter), env(safe-area-inset-right)); margin-inline: auto; max-width: 1680px; }
 .sec { padding-block: clamp(4.5rem, 10vw, 9rem); }
 .grid12 { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: clamp(.75rem, 1.6vw, 1.5rem); }
 
@@ -98,11 +98,12 @@ body::before {
 .serif-i { font-family: var(--font-serif); font-style: italic; font-weight: 400; letter-spacing: -0.01em; text-transform: none; }
 .hand { font-family: var(--font-hand); font-weight: 600; }
 .eyebrow {
-  font-family: var(--font-body); font-size: .68rem; letter-spacing: .22em; text-transform: uppercase; font-weight: 600;
+  font-family: var(--font-body); font-size: .75rem; letter-spacing: .2em; text-transform: uppercase; font-weight: 600;
   display: inline-flex; align-items: center; gap: .55rem;
 }
 .eyebrow::before { content: ""; width: 8px; height: 8px; background: var(--red); border-radius: 50%; }
 .eyebrow.bare::before { display: none; }
+.eyebrow.on-color::before { background: currentColor; }
 .mono { font-variant-numeric: tabular-nums; letter-spacing: .08em; font-size: .72rem; text-transform: uppercase; }
 .lede { font-size: clamp(1.05rem, 1.4vw, 1.3rem); line-height: 1.45; max-width: 36rem; color: var(--ink); }
 .muted { color: var(--mute); }
@@ -170,7 +171,7 @@ body::before {
 .card-img:hover img, .group:hover .card-img img { transform: scale(1.05); }
 
 .tag {
-  display: inline-flex; align-items: center; padding: .32rem .7rem; border-radius: 999px; font-size: .68rem; font-weight: 600;
+  display: inline-flex; align-items: center; padding: .34rem .75rem; border-radius: 999px; font-size: .72rem; font-weight: 600;
   letter-spacing: .08em; text-transform: uppercase; border: 1px solid var(--line);
 }
 .tag.solid { background: var(--ink); color: var(--cream); border-color: var(--ink); }
@@ -192,6 +193,7 @@ body::before {
   width: 100%; background: transparent; border: 0; border-bottom: 1.5px solid var(--line); padding: .85rem 0; font: inherit; color: inherit;
   border-radius: 0; transition: border-color .3s;
 }
+@media (max-width: 767px) { input, textarea, select { font-size: 16px !important; } }
 .field input:focus, .field textarea:focus, .field select:focus { outline: none; border-bottom-color: var(--red); }
 .field .err { color: var(--red); font-size: .78rem; }
 .chip { padding: .6rem 1rem; border-radius: 999px; border: 1.5px solid var(--line); font-size: .85rem; font-weight: 500; transition: all .25s; }
