@@ -4,7 +4,6 @@ import "./globals.css"
 import { site } from "@/data/site"
 import { Nav } from "@/components/nav"
 import { Footer } from "@/components/footer"
-import { Cursor } from "@/components/cursor"
 import { SmoothScroll } from "@/components/smooth-scroll"
 import { PageTransition } from "@/components/page-transition"
 import { MuseumLaunch } from "@/components/museum-launch"
@@ -34,7 +33,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <main id="content">{children}</main>
           <Footer />
           <MuseumLaunch />
-          <Cursor />
         </SmoothScroll>
       </body>
     </html>

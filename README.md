@@ -50,8 +50,17 @@ public/museum/           the 3D walk-through museum (static Three.js, served at 
 
 | Area | Today | To do |
 |---|---|---|
-| Contact form | Validates client-side, shows confirmation | POST to a route handler → Resend / Formspree / HubSpot |
+| Contact form | Posts to `/api/enquiry`, which appends a row to a private Google Sheet | Set `SHEETS_WEBHOOK_URL` in Vercel (see below) |
 | Analytics | None | Add Vercel Analytics or Plausible in `layout.tsx` |
 | CMS | Content in `src/data/*.ts` | Optional: move to Sanity; the data shapes map 1:1 to schemas |
 | Showreel | Links to the SEXSEA case study | Drop an MP4 at `public/video/showreel.mp4` and wire the play button |
 | Social URLs | Placeholders in `site.ts` | Replace with live handles |
+
+## Contact-form enquiries → Google Sheet
+
+1. Create a blank Google Sheet (e.g. "ADSBYNJ Enquiries").
+2. Extensions → Apps Script → replace the code with `google-apps-script/enquiries.gs` → Save.
+3. Deploy → New deployment → type **Web app** → Execute as **Me**, Who has access **Anyone** → Deploy → authorise.
+4. Copy the Web app URL and add it in Vercel → Project → Settings → Environment Variables as `SHEETS_WEBHOOK_URL`, then redeploy.
+
+The sheet stays private to your Google account; the web app can only append rows. Locally, put the same value in `.env.local`.

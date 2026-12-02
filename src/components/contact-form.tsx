@@ -1,42 +1,37 @@
 "use client"
 import { useState } from "react"
-import { services } from "@/data/services"
 import { Stroke } from "@/components/stroke"
+import { budgets, serviceOptions, timelines, validateEnquiry, type Enquiry, type EnquiryErrors } from "@/data/enquiry"
 
-type Form = { name: string; email: string; company: string; services: string[]; description: string; budget: string; timeline: string }
-const budgets = ["Under ₹1L", "₹1L – ₹5L", "₹5L – ₹15L", "₹15L – ₹50L", "₹50L+", "Not sure yet"]
-const timelines = ["ASAP", "Within a month", "1–3 months", "3–6 months", "Flexible"]
+type Form = Enquiry
 
-/**
- * Interactive enquiry. Client-side validation and a confirmation state.
- * PRODUCTION: wire `submit` to a route handler / form service (Resend, Formspree, HubSpot…) — see README.
- */
+/** Enquiry form. Validates on the client, then posts to /api/enquiry, which stores it in a private Google Sheet. */
 export function ContactForm() {
   const [f, setF] = useState<Form>({ name: "", email: "", company: "", services: [], description: "", budget: "", timeline: "" })
-  const [errs, setErrs] = useState<Partial<Record<keyof Form, string>>>({})
+  const [errs, setErrs] = useState<EnquiryErrors>({})
   const [state, setState] = useState<"idle" | "sending" | "done">("idle")
+  const [failed, setFailed] = useState(false)
+  const [honeypot, setHoneypot] = useState("")
   const set = (k: keyof Form, v: string) => setF((s) => ({ ...s, [k]: v }))
   const toggle = (s: string) => setF((x) => ({ ...x, services: x.services.includes(s) ? x.services.filter((y) => y !== s) : [...x.services, s] }))
 
-  const validate = () => {
-    const e: typeof errs = {}
-    if (f.name.trim().length < 2) e.name = "Please tell us your name."
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email)) e.email = "That email doesn't look right."
-    if (f.services.length === 0) e.services = "Pick at least one — or 'Not sure' is fine too."
-    if (f.description.trim().length < 20) e.description = "A couple of sentences helps us reply properly."
-    if (!f.budget) e.budget = "A range is enough."
-    if (!f.timeline) e.timeline = "Roughly when?"
-    setErrs(e)
-    return Object.keys(e).length === 0
-  }
-
   const submit = async (ev: React.FormEvent) => {
     ev.preventDefault()
-    if (!validate()) return
+    const e = validateEnquiry(f)
+    setErrs(e)
+    setFailed(false)
+    if (Object.keys(e).length) return
     setState("sending")
-    // Frontend demonstration: replace with fetch("/api/enquiry", { method: "POST", body: JSON.stringify(f) })
-    await new Promise((r) => setTimeout(r, 900))
-    setState("done")
+    try {
+      const res = await fetch("/api/enquiry", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...f, website: honeypot }) })
+      const out = (await res.json().catch(() => null)) as { ok?: boolean; errors?: EnquiryErrors } | null
+      if (out?.errors) { setErrs(out.errors); setState("idle"); return }
+      if (!res.ok || !out?.ok) throw new Error()
+      setState("done")
+    } catch {
+      setFailed(true)
+      setState("idle")
+    }
   }
 
   if (state === "done") {
@@ -60,7 +55,7 @@ export function ContactForm() {
       <fieldset className="col-span-12">
         <legend className="mb-4 text-[.72rem] font-semibold uppercase tracking-[.14em]">What do you need?</legend>
         <div className="flex flex-wrap gap-2">
-          {[...services.map((s) => s.name), "Not sure yet"].map((s) => <button type="button" key={s} className="chip" aria-pressed={f.services.includes(s)} onClick={() => toggle(s)}>{s}</button>)}
+          {serviceOptions.map((s) => <button type="button" key={s} className="chip" aria-pressed={f.services.includes(s)} onClick={() => toggle(s)}>{s}</button>)}
         </div>
         {errs.services && <p className="err mt-2 text-sm text-red">{errs.services}</p>}
       </fieldset>
@@ -77,6 +72,15 @@ export function ContactForm() {
         <div className="flex flex-wrap gap-2">{timelines.map((t) => <button type="button" key={t} className="chip" aria-pressed={f.timeline === t} onClick={() => set("timeline", t)}>{t}</button>)}</div>
         {errs.timeline && <p className="mt-2 text-sm text-red">{errs.timeline}</p>}
       </fieldset>
+
+      {/* Honeypot — hidden from people and screen readers; bots tend to fill it. */}
+      <input type="text" name="website" value={honeypot} onChange={(e) => setHoneypot(e.target.value)} tabIndex={-1} autoComplete="off" aria-hidden="true" className="absolute -left-[9999px] h-0 w-0 opacity-0" />
+
+      {failed && (
+        <p className="col-span-12 rounded-[14px] border border-red px-5 py-4 text-sm" role="alert">
+          Sorry — your enquiry didn&apos;t go through. Please try again, or email us directly at <a className="link-u font-semibold" href="mailto:hello@adsbynj.com">hello@adsbynj.com</a>.
+        </p>
+      )}
 
       <div className="col-span-12 flex flex-wrap items-center gap-5">
         <button type="submit" className="btn red" disabled={state === "sending"}>{state === "sending" ? "Sending…" : "Send enquiry"} <span className="arw">↗</span></button>
