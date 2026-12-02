@@ -1,15 +1,15 @@
 import { NextResponse } from "next/server"
 import { validateEnquiry, type Enquiry } from "@/data/enquiry"
+import { sendAutoReply, sendStudioNotice } from "@/lib/mail"
 
-// Keep strings bounded, and stop a value like "=HYPERLINK(...)" being run as a formula in the sheet.
-const text = (v: unknown, max: number) => {
-  const s = typeof v === "string" ? v.trim().slice(0, max) : ""
-  return /^[=+\-@]/.test(s) ? `'${s}` : s
-}
+const text = (v: unknown, max: number) => (typeof v === "string" ? v.trim().slice(0, max).replace(/\r/g, "") : "")
+// Stop a value like "=HYPERLINK(...)" being run as a formula in the sheet.
+const cell = (s: string) => (/^[=+\-@]/.test(s) ? `'${s}` : s)
 
 /**
- * Receives contact-form enquiries and appends them to a private Google Sheet via an Apps Script web app.
- * The web-app URL lives only in the SHEETS_WEBHOOK_URL env var, never in the browser.
+ * Receives contact-form enquiries, appends them to a private Google Sheet via an Apps Script web app
+ * (SHEETS_WEBHOOK_URL), then emails the sender a thank-you and the studio a heads-up (SMTP_* vars).
+ * None of these secrets ever reach the browser.
  */
 export async function POST(req: Request) {
   let body: Record<string, unknown>
@@ -40,7 +40,11 @@ export async function POST(req: Request) {
     const res = await fetch(url, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ ...enquiry, page: req.headers.get("referer") ?? "" }),
+      body: JSON.stringify({
+        ...enquiry,
+        name: cell(enquiry.name), company: cell(enquiry.company), description: cell(enquiry.description),
+        page: req.headers.get("referer") ?? "",
+      }),
       cache: "no-store",
     })
     const out = (await res.json().catch(() => null)) as { ok?: boolean; error?: string } | null
@@ -49,5 +53,10 @@ export async function POST(req: Request) {
     console.error("[enquiry] could not write to Google Sheet:", err)
     return NextResponse.json({ ok: false, error: "store-failed" }, { status: 502 })
   }
+
+  // The enquiry is safely stored; email failures are logged but never fail the submission.
+  const mail = await Promise.allSettled([sendAutoReply(enquiry), sendStudioNotice(enquiry)])
+  mail.forEach((r, i) => { if (r.status === "rejected") console.error(`[enquiry] ${i ? "studio notice" : "auto-reply"} failed:`, r.reason) })
+
   return NextResponse.json({ ok: true })
 }

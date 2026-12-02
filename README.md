@@ -64,3 +64,14 @@ public/museum/           the 3D walk-through museum (static Three.js, served at 
 4. Copy the Web app URL and add it in Vercel → Project → Settings → Environment Variables as `SHEETS_WEBHOOK_URL`, then redeploy.
 
 The sheet stays private to your Google account; the web app can only append rows. Locally, put the same value in `.env.local`.
+
+## Auto-reply + studio notice emails
+
+After an enquiry is saved, the site emails the sender a thank-you from hello@adsbynj.in and sends a copy to the studio inbox.
+Add in Vercel → Settings → Environment Variables, then redeploy:
+
+- `SMTP_USER` = `hello@adsbynj.in`
+- `SMTP_PASS` = the mailbox password (from Hostinger → Emails)
+- optional: `SMTP_HOST` (default `smtp.hostinger.com`), `SMTP_PORT` (default `465`)
+
+If these aren't set, enquiries are still saved to the sheet; no emails are sent.
