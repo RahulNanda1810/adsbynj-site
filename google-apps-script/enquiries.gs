@@ -4,7 +4,6 @@
  * (Execute as: Me, Who has access: Anyone). Put the Web app URL in Vercel as SHEETS_WEBHOOK_URL.
  * The sheet itself stays private to your Google account; the web app can only append rows.
  */
-const SHEET_NAME = 'Enquiries';
 const HEADERS = ['Received', 'Name', 'Email', 'Company', 'Services', 'Budget', 'Timeline', 'Project description', 'Page'];
 
 function doPost(e) {
@@ -13,7 +12,7 @@ function doPost(e) {
   try {
     const d = JSON.parse(e.postData.contents);
     const ss = SpreadsheetApp.getActiveSpreadsheet();
-    const sheet = ss.getSheetByName(SHEET_NAME) || ss.insertSheet(SHEET_NAME);
+    const sheet = ss.getSheets()[0]; // always the first tab, whatever it's named
     if (sheet.getLastRow() === 0) {
       sheet.appendRow(HEADERS);
       sheet.setFrozenRows(1);
