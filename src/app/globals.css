@@ -105,7 +105,7 @@ body::before {
 .eyebrow.bare::before { display: none; }
 .eyebrow.on-color::before { background: currentColor; }
 .mono { font-variant-numeric: tabular-nums; letter-spacing: .08em; font-size: .72rem; text-transform: uppercase; }
-.lede { font-size: clamp(1.05rem, 1.4vw, 1.3rem); line-height: 1.45; max-width: 36rem; color: var(--ink); }
+.lede { font-size: clamp(1.05rem, 1.4vw, 1.3rem); line-height: 1.45; max-width: 36rem; color: inherit; }
 .muted { color: var(--mute); }
 
 .h-lg { font-size: clamp(2.6rem, 7.6vw, 7.5rem); }
