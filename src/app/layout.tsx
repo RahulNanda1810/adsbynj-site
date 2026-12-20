@@ -21,8 +21,8 @@ export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: { default: `${site.name} — Websites, Branding & Digital Experiences | Chennai`, template: `%s | ${site.name}` },
   description,
-  openGraph: { siteName: site.name, title: `${site.name} — ${site.statement}`, description, type: "website", locale: "en_IN", url: site.url, images: [{ url: "/images/work/tryorca-mockup.jpg", width: 1600, height: 1600, alt: "A website built by ADSBYNJ shown on desktop and mobile" }] },
-  twitter: { card: "summary_large_image", title: `${site.name} — ${site.statement}`, description, images: ["/images/work/tryorca-mockup.jpg"] },
+  openGraph: { siteName: site.name, title: `${site.name} — ${site.statement}`, description, type: "website", locale: "en_IN", url: site.url, images: [{ url: "/images/work/tryorca-card.jpg", width: 1600, height: 1300, alt: "A website built by ADSBYNJ shown on desktop and mobile" }] },
+  twitter: { card: "summary_large_image", title: `${site.name} — ${site.statement}`, description, images: ["/images/work/tryorca-card.jpg"] },
   // Paste the Search Console HTML-tag token into NEXT_PUBLIC_GSC_VERIFICATION to verify the domain.
   verification: process.env.NEXT_PUBLIC_GSC_VERIFICATION ? { google: process.env.NEXT_PUBLIC_GSC_VERIFICATION } : undefined,
 }
@@ -33,7 +33,7 @@ const orgJsonLd = {
   name: site.name,
   url: site.url,
   logo: `${site.url}/apple-icon.png`,
-  image: `${site.url}/images/work/tryorca-mockup.jpg`,
+  image: `${site.url}/images/work/tryorca-card.jpg`,
   email: site.email,
   description,
   address: { "@type": "PostalAddress", addressLocality: "Chennai", addressRegion: "Tamil Nadu", addressCountry: "IN" },

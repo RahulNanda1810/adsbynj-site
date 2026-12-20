@@ -32,7 +32,7 @@ export default function WorkPage() {
             <Reveal key={p.slug} delay={i * .08} className={`col-span-12 md:col-span-6 ${i % 2 ? "md:mt-24" : ""}`}>
               <article className="group">
                 <Link href={`/work/${p.slug}`} data-cursor="View case" className="block">
-                  <div className="card-img relative aspect-square w-full" style={{ background: p.theme.bg }}>
+                  <div className="card-img relative aspect-[16/13] w-full" style={{ background: p.theme.bg }}>
                     <Image src={p.hero.src} alt={p.hero.alt} fill sizes="(max-width:768px) 100vw, 50vw" className="object-cover transition-transform duration-700 group-hover:scale-[1.03]" />
                     <span className="absolute left-4 top-4 flex gap-2">
                       <span className="tag solid border-cream bg-cream text-ink">{p.industry}</span>
