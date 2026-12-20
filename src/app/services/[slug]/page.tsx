@@ -12,7 +12,7 @@ type Params = { params: Promise<{ slug: string }> }
 export function generateStaticParams() { return services.map((s) => ({ slug: s.slug })) }
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const s = getService((await params).slug)
-  return s ? { title: s.name, description: s.short } : {}
+  return s ? { title: `${s.name} services`, description: `${s.short} ${s.intro}`.slice(0, 158), alternates: { canonical: `/services/${s.slug}` } } : {}
 }
 
 export default async function ServicePage({ params }: Params) {
@@ -29,7 +29,7 @@ export default async function ServicePage({ params }: Params) {
         <div className="wrap grid grid-cols-12 gap-x-4 gap-y-8 pb-16 pt-14 md:pt-24">
           <div className="cq col-span-12 lg:col-span-8">
             <Link href="/services" className="link-u mb-8 inline-block text-sm font-semibold opacity-80">← All services</Link>
-            <div className="flex items-center gap-4"><Glyph name={s.glyph} className="h-12 w-12" /><span className="mono opacity-60">{s.no} / 09</span></div>
+            <div className="flex items-center gap-4"><Glyph name={s.glyph} className="h-12 w-12" /><span className="mono opacity-60">{s.no} / 0{services.length}</span></div>
             <Reveal kind="lines"><h1 className="display h-fit mt-5"><span className="mask"><span>{s.name}</span></span></h1></Reveal>
           </div>
           <Reveal className="col-span-12 self-end lg:col-span-4" delay={.15}><p className="lede">{s.intro}</p></Reveal>
@@ -54,7 +54,7 @@ export default async function ServicePage({ params }: Params) {
             <div className="mt-10 rounded-[18px] bg-ink p-6 text-cream">
               <p className="text-sm opacity-70">Typical engagement</p>
               <p className="mt-2 text-lg font-semibold">Scoped per project — a one-off build, a launch, or a monthly retainer.</p>
-              <Link href="/contact" className="btn cream mt-5">Ask about {s.name.split(" & ")[0]} <span className="arw">↗</span></Link>
+              <Link href="/contact" className="btn cream mt-5">Get a quote <span className="arw">↗</span></Link>
             </div>
           </div>
         </div>

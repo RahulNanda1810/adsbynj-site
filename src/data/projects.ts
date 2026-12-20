@@ -18,10 +18,93 @@ export type Project = {
   execution: string[]
   applications: string[]
   featured?: boolean
+  /** "client" = a real, live engagement. "concept" = speculative Concept Lab work. */
+  kind: "client" | "concept"
+  /** Client projects only — the live case-study details. */
+  live?: {
+    url: string
+    label: string // e.g. "tryorca.io"
+    category: string // shown on cards, e.g. "Creator Economy / Web Development"
+    overview: string
+    problem: string
+    solution: string
+    stack: string[]
+    desktop: { src: string; w: number; h: number; alt: string }
+    mobile: { src: string; w: number; h: number; alt: string }
+    /** Optional screen recording (MP4/WebM in /public). Shown above the live preview when present. */
+    recording?: string
+  }
 }
 
-// All projects are speculative concept work created by the studio to show range.
+/*
+ * Real client work comes first, then the Concept Lab.
+ * TODO(before merge): confirm year, scope, stack and the problem/solution copy for TryOrca and CoreFrame.
+ */
 export const projects: Project[] = [
+  {
+    slug: "tryorca",
+    name: "TryOrca",
+    mark: "TryOrca",
+    industry: "Creator Economy",
+    industrySlug: "technology",
+    services: ["Web Development", "UI Design", "Interaction"],
+    year: "2026",
+    tagline: "Creator growth, made to scroll.",
+    summary: "A launch website for Orca, a creator marketing platform for India-tech brands — built to explain a new kind of product fast and feel like the feed it lives in.",
+    theme: { bg: "#171717", fg: "#f3eee3", accent: "#8b6cff" },
+    hero: { src: "/images/work/tryorca-card.jpg", w: 1600, h: 1300, alt: "TryOrca website shown on a desktop browser and a phone" },
+    secondary: { src: "/images/work/tryorca-desktop.jpg", w: 1375, h: 868, alt: "TryOrca homepage hero: Creators make brands move" },
+    challenge: "Orca needed a website that could explain a new product — creator marketing with live per-creator CAC — to growth teams in seconds, while feeling native to creator culture rather than another grey SaaS dashboard.",
+    strategy: "Lead with energy, then with receipts. Big, playful type and a phone-first hero set the tone; proof stats, a five-step explainer and pricing answer the practical questions straight after.",
+    creative: "Cream paper, heavy display type, electric purple and lime. Live-campaign cards float around a phone mockup, a ticker carries the platform's four verbs, and embedded reels let visitors swipe real creator content.",
+    execution: ["Website design & front-end development", "Responsive layouts for desktop and mobile", "Interactive sections: product tabs, creator carousel, reels, FAQ", "SEO metadata and social sharing previews"],
+    applications: ["Marketing website", "Creator sign-up journey", "Pricing", "Social previews"],
+    featured: true,
+    kind: "client",
+    live: {
+      url: "https://tryorca.io/",
+      label: "tryorca.io",
+      category: "Creator Economy / Web Development",
+      overview: "Orca matches AI, SaaS, dev-tool and startup brands with verified creators, then tracks every signup back to the creator who drove it. We built the marketing website that introduces the platform to brands and creators.",
+      problem: "Creator marketing is usually sold with follower counts and vague promises. Orca's audience — growth and marketing teams at India-tech companies — wanted proof, clear pricing and a simple explanation of how the platform works, without losing the cultural energy that makes creator content work.",
+      solution: "A single, scroll-driven homepage that moves from attitude to evidence: a bold hero, proof stats, a plain-language explainer, an interactive product walkthrough, a creator network carousel, real reels, campaign results, pricing and an FAQ — with clear calls to action for both brands and creators throughout.",
+      stack: ["Next.js", "React"], // TODO: confirm and add the rest of the stack
+      desktop: { src: "/images/work/tryorca-desktop.jpg", w: 1375, h: 868, alt: "TryOrca homepage on desktop" },
+      mobile: { src: "/images/work/tryorca-mobile.jpg", w: 492, h: 992, alt: "TryOrca homepage on mobile" },
+    },
+  },
+  {
+    slug: "coreframe",
+    name: "CoreFrame Technologies",
+    mark: "CoreFrame",
+    industry: "Technology",
+    industrySlug: "technology",
+    services: ["Web Development", "UI Design", "Content Structure"],
+    year: "2026",
+    tagline: "Enterprise AI, explained clearly.",
+    summary: "A corporate website for CoreFrame Technologies, a Chennai-based AI products and enterprise engineering company — calm, credible and structured for serious buyers.",
+    theme: { bg: "#0f1b33", fg: "#f3eee3", accent: "#4d7cff" },
+    hero: { src: "/images/work/coreframe-card.jpg", w: 1600, h: 1300, alt: "CoreFrame Technologies website shown on a desktop browser and a phone" },
+    secondary: { src: "/images/work/coreframe-desktop.jpg", w: 1375, h: 868, alt: "CoreFrame homepage hero: AI products built for real-world operations" },
+    challenge: "CoreFrame sells private AI and enterprise engineering to organisations that care about security and governance. The site had to earn trust quickly and organise a broad offer — products, services, capabilities, industries and open-source work — without overwhelming visitors.",
+    strategy: "Clarity over hype. A numbered, editorial structure walks buyers from what CoreFrame builds to how it works, who it has worked with, and how it handles security — with a direct route to start a conversation at every step.",
+    creative: "Light, architectural imagery, a restrained navy palette and monospaced labels give the site the feel of precise engineering. Every section is numbered so a long page still reads as one clear argument.",
+    execution: ["Website design & development", "Information architecture across products, services, industries and labs", "Responsive layouts and a WhatsApp enquiry shortcut", "SEO metadata, social previews and performance tuning"],
+    applications: ["Corporate website", "Service & industry pages", "Enquiry flow", "Regional site link (UAE & GCC)"],
+    featured: true,
+    kind: "client",
+    live: {
+      url: "https://coreframetech.in/",
+      label: "coreframetech.in",
+      category: "Technology / Web Development",
+      overview: "CoreFrame Technologies develops AI products and engineers secure enterprise systems that connect workflows, business data and existing infrastructure. We built the website that presents its products, services and approach to enterprise buyers in India and abroad.",
+      problem: "Enterprise AI buyers are cautious. CoreFrame needed a site that explained a wide, technical offer — private AI, agents, governance, managed operations, open-source tooling — in plain language, and made it easy for decision-makers to take the next step.",
+      solution: "A structured, multi-page site with a numbered homepage narrative, dedicated pages for products, services, capabilities and industries, a clear security and responsible-AI story, and enquiry routes (including WhatsApp) placed where buyers are ready to act.",
+      stack: ["Next.js", "React"], // TODO: confirm and add the rest of the stack
+      desktop: { src: "/images/work/coreframe-desktop.jpg", w: 1375, h: 868, alt: "CoreFrame Technologies homepage on desktop" },
+      mobile: { src: "/images/work/coreframe-mobile.jpg", w: 492, h: 992, alt: "CoreFrame Technologies homepage on mobile" },
+    },
+  },
   {
     slug: "sexsea",
     name: "SEXSEA",
@@ -42,6 +125,7 @@ export const projects: Project[] = [
     execution: ["Identity system & packaging", "Launch campaign stills and 15s films", "Social-first content system (grids, reels, stories)", "E-commerce landing experience"],
     applications: ["Packaging", "Out-of-home", "Instagram & TikTok", "Retail counter", "E-commerce"],
     featured: true,
+    kind: "concept",
   },
   {
     slug: "veran",
@@ -62,6 +146,7 @@ export const projects: Project[] = [
     execution: ["Campaign art direction & photography", "Short-form film edits for Reels and TikTok", "Lookbook microsite with drop countdown", "Paid social creative kit"],
     applications: ["Lookbook", "Reels & TikTok", "Billboards", "Web drop page", "Email"],
     featured: true,
+    kind: "concept",
   },
   {
     slug: "elan",
@@ -81,7 +166,7 @@ export const projects: Project[] = [
     creative: "Cinematic stills and a 45-second launch film shot almost entirely in silhouette and backlight. Typography kept to a single refined serif.",
     execution: ["Brand identity and naming system", "Launch film and cinemagraph suite", "3D bottle renders for retail and web", "Flagship window and counter design"],
     applications: ["Launch film", "Retail windows", "Print & editorial", "Website", "Airport media"],
-    featured: true,
+    kind: "concept",
   },
   {
     slug: "nova",
@@ -101,7 +186,7 @@ export const projects: Project[] = [
     creative: "Lilac gradients, floating product, slow camera moves. Copy that talks about mornings, not milliseconds.",
     execution: ["Launch campaign concept and key visuals", "3D product renders and motion", "Lifestyle content shoot", "Meta & Google performance creative system"],
     applications: ["Product film", "Paid social", "Landing page", "Retail displays", "Unboxing"],
-    featured: true,
+    kind: "concept",
   },
   {
     slug: "rooted",
@@ -121,19 +206,22 @@ export const projects: Project[] = [
     creative: "Orange and cream, hard sunlight, nothing styled too perfectly. Kraft packaging with a single colour band so the system scales to any menu item.",
     execution: ["Identity and packaging system", "Menu and in-store design", "Campaign photography", "Instagram handling and content calendar"],
     applications: ["Packaging", "Menus & signage", "Instagram", "Delivery apps", "Uniforms"],
+    kind: "concept",
   },
 ]
 
 export const featuredProjects = projects.filter((p) => p.featured)
+export const clientProjects = projects.filter((p) => p.kind === "client")
+export const conceptProjects = projects.filter((p) => p.kind === "concept")
 export const getProject = (slug: string) => projects.find((p) => p.slug === slug)
-export const workCategories = ["All", "Branding", "Campaign", "Content", "Digital", "Film", "3D", "Social"] as const
+export const workCategories = ["All", "Web", "Branding", "Campaign", "Content", "Film", "3D", "Social"] as const
 
 // Each filter maps to the stems it should catch inside a project's service list.
 const filterStems: Record<string, string[]> = {
   Branding: ["brand", "identity", "packaging"],
   Campaign: ["campaign", "ads", "launch"],
   Content: ["content", "social"],
-  Digital: ["digital", "web"],
+  Web: ["digital", "web"],
   Film: ["film", "content"],
   "3D": ["3d"],
   Social: ["social", "content"],

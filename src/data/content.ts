@@ -2,16 +2,9 @@ export const process = [
   { no: "01", name: "Discover", text: "We listen first. Audits, interviews, competitor teardowns and the uncomfortable questions — so the brief is actually the right brief." },
   { no: "02", name: "Strategize", text: "Positioning, audience, message hierarchy and a creative platform. One page everyone can point at when decisions get hard." },
   { no: "03", name: "Create", text: "Concepts, identity, art direction and copy. We show fewer, stronger routes and explain why each one would win." },
-  { no: "04", name: "Produce", text: "Shoots, builds, edits, renders. In-house craft plus a tight network of collaborators, delivered in every format you need." },
-  { no: "05", name: "Optimize", text: "Launch, measure, iterate. Performance creative gets tested in cycles; websites get refined on real behaviour." },
-  { no: "06", name: "Grow", text: "Always-on content, campaigns and new launches. We stay in the room and keep the brand moving." },
-]
-
-// Attributed by role only — no names, no company names.
-export const testimonials = [
-  { quote: "We came with a logo and a vague idea. We left with a brand, a website, a feed that finally looks like us — and a team that still picks up the phone.", name: "Founder, skincare brand", note: "Branding · Website · Instagram" },
-  { quote: "Most agencies send a deck. ADSBYNJ sent a direction, three ways to shoot it and a launch calendar. The campaign went live in six weeks.", name: "Marketing lead, technology brand", note: "Launch campaign · Performance creative" },
-  { quote: "They handled our Instagram end to end — content, replies, trends, the lot. For the first time our online presence looks as good as the food.", name: "Owner, restaurant group", note: "Rebrand · Instagram handling" },
+  { no: "04", name: "Build", text: "Design, development, edits and content — built properly, tested on real devices and delivered in every format you need." },
+  { no: "05", name: "Launch", text: "Go live, measure, refine. Websites get tuned on real visitor behaviour; content gets better with every cycle." },
+  { no: "06", name: "Grow", text: "Ongoing updates, social content and new launches. We stay close and keep the brand moving." },
 ]
 
 export type Insight = {
@@ -85,5 +78,5 @@ export const careers = [
   { role: "Art Director", type: "Full-time · Chennai / Remote", text: "You can run a shoot, a deck and a feed in the same week, and you have strong opinions about type." },
   { role: "Motion Designer", type: "Full-time · Remote", text: "After Effects, Blender or both. You care about easing curves more than most people care about anything." },
   { role: "Social Media Manager", type: "Full-time · Chennai", text: "You've grown accounts, written calendars, handled DMs and you know what's trending before it is." },
-  { role: "Freelance Collaborators", type: "Photographers · Directors · Developers · Writers", text: "We work with a tight network. Send your work; we'll call when the right project shows up." },
+  { role: "Freelance", type: "Designers · Editors · Developers · Writers", text: "Send your work. We'll get in touch when a project needs your skills." },
 ]

@@ -22,7 +22,10 @@ function summaryRows(e: Enquiry): [string, string][] {
     ["Services", e.services.join(", ")],
     ["Budget", e.budget],
     ["Timeline", e.timeline],
+    ["Preferred contact", e.contactMethod],
+    ...(e.phone ? [["Phone", e.phone] as [string, string]] : []),
     ...(e.company ? [["Company", e.company] as [string, string]] : []),
+    ...(e.referenceUrl ? [["Reference", e.referenceUrl] as [string, string]] : []),
     ["Project", e.description],
   ]
 }
@@ -56,7 +59,7 @@ export async function sendAutoReply(e: Enquiry) {
     "Here's what you sent us:",
     ...summaryRows(e).map(([k, v]) => `${k}: ${v}`),
     "",
-    "Our team will review it and get back to you within two working days with a few questions, a point of view and a next step. If anything is urgent, just reply to this email.",
+    `We'll get back to you within two working days by your preferred method (${e.contactMethod}) with a few questions, a point of view and a next step. If anything is urgent, just reply to this email.`,
     "",
     "Talk soon,",
     "Team ADSBYNJ",
@@ -65,7 +68,7 @@ export async function sendAutoReply(e: Enquiry) {
   const html = layout(`<p style="margin:0 0 14px;font-size:20px;font-weight:700">Hi ${esc(hi)},</p>
 <p style="margin:0 0 14px">Thank you for reaching out to ADSBYNJ — we've received your enquiry and we're excited to learn more.</p>
 <p style="margin:0">Here's what you sent us:</p>${table(e)}
-<p style="margin:0 0 14px">Our team will review it and get back to you within <b>two working days</b> with a few questions, a point of view and a next step. If anything is urgent, just reply to this email.</p>
+<p style="margin:0 0 14px">We'll get back to you within <b>two working days</b> by your preferred method (${esc(e.contactMethod)}) with a few questions, a point of view and a next step. If anything is urgent, just reply to this email.</p>
 <p style="margin:0">Talk soon,<br/><b>Team ADSBYNJ</b></p>`)
   await t.sendMail({
     from: `"ADSBYNJ" <${process.env.SMTP_USER}>`,

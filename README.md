@@ -75,3 +75,19 @@ Add in Vercel → Settings → Environment Variables, then redeploy:
 - optional: `SMTP_HOST` (default `smtp.hostinger.com`), `SMTP_PORT` (default `465`)
 
 If these aren't set, enquiries are still saved to the sheet; no emails are sent.
+
+The enquiry form also collects a phone number, preferred contact method and reference URL. These are appended as three new
+columns at the end of the sheet (`Phone`, `Preferred contact`, `Reference URL`). After pulling this change, paste the updated
+`google-apps-script/enquiries.gs` into Apps Script and **Deploy → Manage deployments → Edit → New version**, and type those
+three headers into the next empty header cells if your sheet already has a header row.
+
+## WhatsApp, discovery calls, analytics and Search Console
+
+All optional; each feature switches on when its variable is set (Vercel → Settings → Environment Variables, then redeploy):
+
+| Variable | What it does |
+|---|---|
+| `NEXT_PUBLIC_WHATSAPP_NUMBER` | WhatsApp Business number, digits with country code (e.g. `919876543210`). Shows the "WhatsApp us" button on the contact page, landing pages and enquiry confirmation. |
+| `NEXT_PUBLIC_BOOKING_URL` | Calendly / Cal.com / Google booking link for "Book a discovery call". Without it the button opens a pre-filled email. |
+| `NEXT_PUBLIC_GA_ID` | Google Analytics 4 measurement ID (`G-XXXXXXX`). Loads GA4 and tracks `generate_lead` (form sent), `whatsapp_click`, `discovery_call_click`, `case_study_visit_live` and `case_study_live_preview`. Mark `generate_lead` as a key event in GA4. |
+| `NEXT_PUBLIC_GSC_VERIFICATION` | The token from Search Console's "HTML tag" verification method. Then submit `https://www.adsbynj.in/sitemap.xml` in Search Console. |

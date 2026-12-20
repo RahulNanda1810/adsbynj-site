@@ -4,7 +4,9 @@
  * (Execute as: Me, Who has access: Anyone). Put the Web app URL in Vercel as SHEETS_WEBHOOK_URL.
  * The sheet itself stays private to your Google account; the web app can only append rows.
  */
-const HEADERS = ['Received', 'Name', 'Email', 'Company', 'Services', 'Budget', 'Timeline', 'Project description', 'Page'];
+// New columns are added at the end so existing rows keep lining up. If your sheet already has a header row,
+// type "Phone", "Preferred contact" and "Reference URL" into the next three empty header cells.
+const HEADERS = ['Received', 'Name', 'Email', 'Company', 'Services', 'Budget', 'Timeline', 'Project description', 'Page', 'Phone', 'Preferred contact', 'Reference URL'];
 
 function doPost(e) {
   const lock = LockService.getScriptLock();
@@ -18,7 +20,7 @@ function doPost(e) {
       sheet.setFrozenRows(1);
       sheet.getRange(1, 1, 1, HEADERS.length).setFontWeight('bold');
     }
-    sheet.appendRow([new Date(), d.name, d.email, d.company, (d.services || []).join(', '), d.budget, d.timeline, d.description, d.page]);
+    sheet.appendRow([new Date(), d.name, d.email, d.company, (d.services || []).join(', '), d.budget, d.timeline, d.description, d.page, d.phone || '', d.contactMethod || '', d.referenceUrl || '']);
     return json({ ok: true });
   } catch (err) {
     return json({ ok: false, error: String(err) });

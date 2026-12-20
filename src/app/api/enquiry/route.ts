@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server"
-import { validateEnquiry, type Enquiry } from "@/data/enquiry"
+import { normaliseUrl, validateEnquiry, type Enquiry } from "@/data/enquiry"
 import { sendAutoReply, sendStudioNotice } from "@/lib/mail"
 
 const text = (v: unknown, max: number) => (typeof v === "string" ? v.trim().slice(0, max).replace(/\r/g, "") : "")
@@ -21,14 +21,18 @@ export async function POST(req: Request) {
   const enquiry: Enquiry = {
     name: text(body.name, 120),
     email: text(body.email, 200),
+    phone: text(body.phone, 40),
     company: text(body.company, 160),
     services: Array.isArray(body.services) ? body.services.filter((s): s is string => typeof s === "string").slice(0, 12) : [],
     description: text(body.description, 5000),
+    referenceUrl: text(body.referenceUrl, 500),
     budget: text(body.budget, 40),
     timeline: text(body.timeline, 40),
+    contactMethod: text(body.contactMethod, 40),
   }
   const errors = validateEnquiry(enquiry)
   if (Object.keys(errors).length) return NextResponse.json({ ok: false, errors }, { status: 400 })
+  enquiry.referenceUrl = normaliseUrl(enquiry.referenceUrl)
 
   const url = process.env.SHEETS_WEBHOOK_URL
   if (!url) {
@@ -42,7 +46,7 @@ export async function POST(req: Request) {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
         ...enquiry,
-        name: cell(enquiry.name), company: cell(enquiry.company), description: cell(enquiry.description),
+        name: cell(enquiry.name), company: cell(enquiry.company), description: cell(enquiry.description), phone: cell(enquiry.phone),
         page: req.headers.get("referer") ?? "",
       }),
       cache: "no-store",

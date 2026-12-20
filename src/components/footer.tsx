@@ -2,6 +2,7 @@ import Link from "next/link"
 import { site } from "@/data/site"
 import { services } from "@/data/services"
 import { industries } from "@/data/industries"
+import { landings } from "@/data/landing"
 import { Wordmark } from "@/components/wordmark"
 
 export function Footer() {
@@ -28,6 +29,10 @@ export function Footer() {
             <ul className="grid gap-2 text-sm">
               {services.map((s) => <li key={s.slug}><Link className="link-u" href={`/services/${s.slug}`}>{s.name}</Link></li>)}
             </ul>
+            <p className="eyebrow bare mb-4 mt-8 opacity-50">Solutions</p>
+            <ul className="grid gap-2 text-sm">
+              {landings.map((l) => <li key={l.slug}><Link className="link-u" href={`/${l.slug}`}>{l.label}</Link></li>)}
+            </ul>
           </div>
           <div className="col-span-12 md:col-span-2">
             <p className="eyebrow bare mb-4 opacity-50">Industries</p>
@@ -44,7 +49,7 @@ export function Footer() {
           <div className="flex flex-wrap items-center gap-x-5 gap-y-1">
             <Link className="link-u" href="/privacy">Privacy policy</Link>
             <Link className="link-u" href="/terms">Terms</Link>
-            <span>© {new Date().getFullYear()} {site.name}. Portfolio projects are speculative concept work.</span>
+            <span>© {new Date().getFullYear()} {site.name}. Concept Lab projects are speculative work.</span>
           </div>
         </div>
       </div>

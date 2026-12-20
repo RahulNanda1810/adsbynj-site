@@ -13,7 +13,7 @@ export default function Terms() {
         <h2>Use of this site</h2>
         <p>Content on this site — text, imagery, film, code and design — belongs to ADSBYNJ unless stated otherwise and may not be reproduced without permission.</p>
         <h2>Concept work</h2>
-        <p>Portfolio projects are speculative concepts created to demonstrate capability. They are not client engagements and no commercial results are claimed.</p>
+        <p>Projects in the Concept Lab are speculative concepts created to demonstrate capability. They are not client engagements and no commercial results are claimed. Client projects are labelled as such and link to the live website.</p>
         <h2>Enquiries</h2>
         <p>Sending an enquiry does not create a contract. Project terms, scope and fees are agreed in writing per engagement.</p>
         <h2>Contact</h2>
