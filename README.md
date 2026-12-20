@@ -91,3 +91,17 @@ All optional; each feature switches on when its variable is set (Vercel → Sett
 | `NEXT_PUBLIC_BOOKING_URL` | Calendly / Cal.com / Google booking link for "Book a discovery call". Without it the button opens a pre-filled email. |
 | `NEXT_PUBLIC_GA_ID` | Google Analytics 4 measurement ID (`G-XXXXXXX`). Loads GA4 and tracks `generate_lead` (form sent), `whatsapp_click`, `discovery_call_click`, `case_study_visit_live` and `case_study_live_preview`. Mark `generate_lead` as a key event in GA4. |
 | `NEXT_PUBLIC_GSC_VERIFICATION` | The token from Search Console's "HTML tag" verification method. Then submit `https://www.adsbynj.in/sitemap.xml` in Search Console. |
+
+## 3D museum (`/museum`)
+
+The museum is a standalone Three.js page served from `public/museum` (every "Enter the museum" link points to `/museum`).
+Its source lives in `museum/`:
+
+- `museum/src/` — page, scene code, Guest Wall enquiry logic and optimised textures (`img/`)
+- `museum/vendor/` — Three.js r180 and `Reflector` (MIT, see `LICENSE`)
+- `npm run build:museum` — bundles and minifies into `public/museum` (commit the output; Vercel serves it as-is)
+- `npm run test:museum` — checks the tour path, exhibit placement and the enquiry payload
+
+Guest Wall enquiries are sent to `/api/enquiry`, so they land in the same Google Sheet and trigger the same
+studio notice to hello@adsbynj.in and confirmation email as the contact form. If the request fails, visitors are
+offered a pre-filled email to hello@adsbynj.in instead.

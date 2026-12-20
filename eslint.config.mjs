@@ -12,6 +12,9 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Static 3D museum: vendored Three.js and its built bundle.
+    "museum/vendor/**",
+    "public/museum/**",
   ]),
 ]);
 
