@@ -64,3 +64,24 @@ export const services: Service[] = [
 ]
 
 export const getService = (slug: string) => services.find((s) => s.slug === slug)
+
+/**
+ * Finer-grained options for enquiry forms (the museum's "Services required" list). Each maps to one of the
+ * services above, which stay the source of truth: an option whose parent service is removed disappears.
+ */
+export const enquiryServiceOptions = ([
+  { label: "Website Design & Development", service: "website-development" },
+  { label: "Landing Page Development", service: "website-development" },
+  { label: "E-commerce Development", service: "website-development" },
+  { label: "UI/UX Design", service: "website-development" },
+  { label: "Brand Identity & Strategy", service: "brand-identity" },
+  { label: "Graphic Design", service: "creative-design" },
+  { label: "Social Media Management", service: "social-media" },
+  { label: "Creative Campaigns", service: "creative-design" },
+  { label: "Advertising Creatives", service: "creative-design" },
+  { label: "Video Editing & Motion Graphics", service: "video-editing-motion" },
+  { label: "3D & Interactive Experiences", service: "digital-experiences" },
+  { label: "AI Automation & Integration", service: "digital-experiences" },
+  { label: "Complete Brand Transformation", service: "brand-identity" },
+  { label: "Not sure yet — Let's discuss", service: null },
+] as { label: string; service: string | null }[]).filter((o) => o.service === null || services.some((s) => s.slug === o.service))

@@ -2,12 +2,11 @@
 // Source for /public/museum. Build with `npm run build:museum` (bundles Three.js and minifies).
 import * as T from 'three'
 import { Reflector } from '../vendor/Reflector.js'
-import { goals, toEnquiry, check, send, draft, STUDIO_EMAIL } from './enquiry.js'
+import { createExhibit } from './exhibit/index.js'
 
 const $ = (id) => document.getElementById(id), cv = document.querySelector('canvas'), dlg = document.querySelector('dialog')
 const mobile = matchMedia('(pointer:coarse)').matches || Math.min(innerWidth, innerHeight) < 700
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches
-const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c])
 
 // Exhibits. The first two are live client websites; the rest are Concept Lab projects.
 const works = [
@@ -34,66 +33,22 @@ function paint(name = guestName) {
   if (!guestTexture) return
   const c = guestTexture.image.getContext('2d')
   c.fillStyle = '#f3eee3'; c.fillRect(0, 0, 1536, 896)
-  c.fillStyle = '#171717'; c.font = '38px ' + FONT_D; c.fillText('ADSBYNJ    /    GUEST EXHIBIT', 76, 98)
-  c.fillStyle = '#e00000'; c.beginPath(); c.arc(1410, 92, 37, 0, Math.PI * 2); c.fill()
-  c.fillStyle = '#171717'; c.font = '176px ' + FONT_D; c.fillText(name.toUpperCase(), 65, 395, 1390)
-  c.font = 'italic 190px ' + FONT_S; c.fillText('belongs here.', 70, 590)
-  c.fillRect(75, 697, 1386, 3); c.font = '50px ' + FONT_D; c.fillText('PITCH YOUR EXHIBIT   ↗', 76, 810)
+  c.fillStyle = '#171717'; c.font = '36px ' + FONT_D; c.fillText('ADSBYNJ    /    THE NEXT PROJECT', 76, 98)
+  c.fillStyle = '#e00000'; c.beginPath(); c.arc(1410, 90, 34, 0, Math.PI * 2); c.fill()
+  c.fillStyle = '#171717'; c.font = '168px ' + FONT_D; c.fillText(name.toUpperCase(), 65, 370, 1390)
+  c.font = 'italic 180px ' + FONT_S; c.fillText('belongs here.', 70, 555)
+  c.font = 'italic 54px ' + FONT_S; c.fillStyle = '#171717b3'; c.fillText('Every great brand starts with a conversation.', 76, 650)
+  c.fillStyle = '#171717'; c.fillRect(75, 712, 1386, 3); c.font = '48px ' + FONT_D; c.fillText('IMAGINE YOUR BRAND HERE   ↗', 76, 818)
   guestTexture.needsUpdate = true; needsDraw = true
 }
 
-function openPitch(source = 'Museum') {
-  resetMovement()
-  show(`<small>GUEST EXHIBIT　/　07</small><h2>Put your brand on the wall.</h2>
-  <p>What would you show someone who walked into your business for the first time? Tell us about a product, a place or a launch you want visitors to remember.</p>
-  <form id="pitchform" novalidate>
-   <label>Business name<input id="brand" maxlength="42" placeholder="Your brand" autocomplete="organization" value="${guestName === 'Your brand' ? '' : esc(guestName)}"></label><span class="err" data-for="brand"></span>
-   <div class="proof"><strong id="mark">YOUR BRAND</strong> <em>belongs here.</em></div>
-   <div class="row">
-    <div><label>Your name<input id="pname" maxlength="80" autocomplete="name"></label><span class="err" data-for="name"></span></div>
-    <div><label>Email<input id="pemail" type="email" maxlength="200" autocomplete="email" inputmode="email"></label><span class="err" data-for="email"></span></div>
-   </div>
-   <label>What are you interested in?<select id="goal">${goals.map((g) => `<option>${g.label}</option>`).join('')}</select></label>
-   <label>One line about your business or a link<textarea maxlength="350" rows="2" id="story" placeholder="We make…"></textarea></label>
-   <input id="hp" tabindex="-1" autocomplete="off" aria-hidden="true" class="hp">
-   <p id="status" class="note" role="status" aria-live="polite"></p>
-   <button id="send" type="submit">Send enquiry ↗</button> <a href="/contact">Use contact form ↗</a>
-   <p class="note">We'll reply from ${STUDIO_EMAIL} within two working days. Your wall preview stays on this device. We review each pitch before agreeing on placement and pricing.</p>
-  </form>`)
-  const update = () => {
-    const name = $('brand').value.trim() || 'Your brand'
-    guestName = name; $('mark').textContent = name.toUpperCase(); paint(name)
-  }
-  for (const id of ['brand', 'goal', 'story']) $(id).oninput = update
-  update()
-  $('pitchform').onsubmit = async (ev) => {
-    ev.preventDefault()
-    const e = toEnquiry({ brand: $('brand').value, name: $('pname').value, email: $('pemail').value, goal: $('goal').value, story: $('story').value, source, honeypot: $('hp').value })
-    dlg.querySelectorAll('.err').forEach((n) => (n.textContent = ''))
-    const errs = check(e)
-    if (Object.keys(errs).length) { for (const [k, v] of Object.entries(errs)) dlg.querySelector(`.err[data-for="${k}"]`).textContent = v; return }
-    const btn = $('send'); btn.disabled = true; btn.textContent = 'Sending…'; $('status').textContent = ''
-    try {
-      const r = await send(e)
-      if (r.ok) {
-        show(`<small>GUEST EXHIBIT　/　RECEIVED</small><h2>Thanks, ${esc(e.name.split(' ')[0])}.</h2>
-        <div class="proof"><strong>${esc(e.company.toUpperCase())}</strong> <em>belongs here.</em></div>
-        <p>Your enquiry is with the studio. A copy is on its way to ${esc(e.email)}, and we'll get back to you within two working days.</p>
-        <button id="back">Keep exploring</button> <a href="/work">See the work ↗</a>`)
-        $('back').onclick = () => dlg.close()
-        return
-      }
-      const msg = r.errors ? Object.values(r.errors)[0] : null
-      throw new Error(msg || 'failed')
-    } catch (err) {
-      btn.disabled = false; btn.textContent = 'Send enquiry ↗'
-      const mail = draft(e.company, $('goal').value, $('story').value, source)
-      $('status').innerHTML = err.message && err.message !== 'failed' && !/fetch/i.test(err.message)
-        ? esc(err.message)
-        : `Sorry, that didn't go through. <a class="inline" href="${mail}">Email us instead ↗</a>`
-    }
-  }
-}
+// "Your brand next?" — the enquiry experience (private, temporary brand preview + enquiry form).
+const exhibit = createExhibit({
+  onOpen: () => { resetMovement(); document.body.classList.add('exhibit-open') },
+  onClose: () => { resetMovement(); document.body.classList.remove('exhibit-open'); needsDraw = true },
+  onBrandName: (name) => { guestName = name; paint(name) },
+})
+const openPitch = (from = 'Museum') => { if (dlg.open) dlg.close(); exhibit.open(from) }
 $('pitch').onclick = () => openPitch()
 
 function view(i) {
@@ -102,7 +57,7 @@ function view(i) {
   show(`<small>${i < 2 ? 'CLIENT WORK' : 'CONCEPT LAB'}　/　0${i + 1}</small><h2>${w.name}</h2>
    <img alt="${w.name}" src="/_next/image?url=${encodeURIComponent(w.img)}&w=1080&q=75" decoding="async"><p>${w.text}</p>
    <a href="/work/${w.slug}">Read the case study ↗</a>${w.live ? ` <a target="_blank" rel="noopener" href="${w.live}">Visit site ↗</a>` : ''}
-   <button id="next">Next work →</button> <button id="invite" class="red">Exhibit your brand ↗</button>`)
+   <button id="next">Next work →</button> <button id="invite" class="red">Your brand next? ↗</button>`)
   $('invite').onclick = () => openPitch(names[i])
   $('next').onclick = () => view((i + 1) % 6)
 }
@@ -195,11 +150,11 @@ if (!gl) {
   $('tour').onclick = () => { if (trip) return stop(); go(stops[0]); trip = { i: 1, t: 0 }; $('tour').textContent = 'Stop tour' }
   $('map').onclick = () => {
     stop(); const { x, z } = camera.position
-    show('<small>FLOOR PLAN</small><h2>Explore the museum</h2><svg viewBox="0 0 330 267" role="img" aria-label="Floor plan"><path d="M10 10H130V30H270V130H130V250H10Z" fill="#e9e1d2" stroke="#171717"/><path d="M130 30H270V130H130V110H140V50H130Z" fill="#b04635"/><text x="28" y="147">Main Hall</text><text fill="white" x="156" y="85">Concept Lab</text><circle cx="' + (70 + 10 * x) + '" cy="' + (130 + 10 * z) + '" r="6" stroke="white" stroke-width="2" fill="#e00000"/></svg><p>The red dot marks where you are. Pick a destination.</p>' + ['Entrance', ...names, 'Guest wall'].map((n, i) => '<button data-id="' + i + '">' + n + '</button>').join(' '))
+    show('<small>FLOOR PLAN</small><h2>Explore the museum</h2><svg viewBox="0 0 330 267" role="img" aria-label="Floor plan"><path d="M10 10H130V30H270V130H130V250H10Z" fill="#e9e1d2" stroke="#171717"/><path d="M130 30H270V130H130V110H140V50H130Z" fill="#b04635"/><text x="28" y="147">Main Hall</text><text fill="white" x="156" y="85">Concept Lab</text><circle cx="' + (70 + 10 * x) + '" cy="' + (130 + 10 * z) + '" r="6" stroke="white" stroke-width="2" fill="#e00000"/></svg><p>The red dot marks where you are. Pick a destination.</p>' + ['Entrance', ...names, 'Your brand next?'].map((n, i) => '<button data-id="' + i + '">' + n + '</button>').join(' '))
     dlg.querySelectorAll('[data-id]').forEach((el) => (el.onclick = () => { go(stops[[0, 1, 2, 4, 5, 7, 8, 6][+el.dataset.id]]); dlg.close() }))
   }
   $('tip').onclick = () => { stop(); if (focus >= 0) view(focus) }
-  addEventListener('keydown', (e) => { if (dlg.open) return; if (e.key === 'Escape') stop(); if (e.code === 'KeyE' && focus >= 0) $('tip').click(); keys[e.code] = 1 })
+  addEventListener('keydown', (e) => { if (dlg.open || exhibit.isOpen()) return; if (e.key === 'Escape') stop(); if (e.code === 'KeyE' && focus >= 0) $('tip').click(); keys[e.code] = 1 })
   addEventListener('keyup', (e) => (keys[e.code] = 0)); addEventListener('blur', () => { keys = {}; joy = [0, 0]; drag = null })
   cv.onpointerdown = (e) => { stop(); cv.setPointerCapture(e.pointerId); drag = [e.clientX, e.clientY, yaw, look] }
   cv.onpointermove = (e) => { if (!drag) return; yaw = drag[2] - (e.clientX - drag[0]) * 0.005; look = clamp(drag[3] - (e.clientY - drag[1]) * 0.004, -1.2, 1.2) }
@@ -231,7 +186,7 @@ if (!gl) {
   function frame(t) {
     const dt = Math.min(0.05, (t - last) / 1000); last = t
     const pos = camera.position
-    if (!document.hidden) {
+    if (!document.hidden && !exhibit.isOpen()) {
      if (!dlg.open) {
       const u = (keys.KeyD || keys.ArrowRight || 0) - (keys.KeyA || keys.ArrowLeft || 0) + joy[0], v = (keys.KeyW || keys.ArrowUp || 0) - (keys.KeyS || keys.ArrowDown || 0) - joy[1]
       if (u || v) stop()
@@ -247,7 +202,7 @@ if (!gl) {
       camera.rotation.set(look, yaw, 0); camera.updateMatrixWorld()
       if (pan) pan.pan.value = clamp(Math.sin(yaw) * 0.45 - pos.x / 32, -1, 1)
       const inLab = pos.x > 6; $('room').textContent = inLab ? 'Concept Lab' : 'Main Hall'; $('num').textContent = inLab ? '02　/　02' : '01　/　02'
-      focus = hit(); $('tip').hidden = focus < 0; if (focus >= 0) $('tip').textContent = focus === 6 ? 'Pitch your exhibit ↗' : 'View ' + names[focus] + ' ↗'
+      focus = hit(); $('tip').hidden = focus < 0; if (focus >= 0) $('tip').textContent = focus === 6 ? 'Imagine your brand here ↗' : 'View ' + names[focus] + ' ↗'
      }
       // while a dialog is open, only redraw when the Guest Wall preview changes
       if (!dlg.open || needsDraw) { renderer.render(scene, camera); needsDraw = false }
@@ -257,6 +212,6 @@ if (!gl) {
   }
   requestAnimationFrame(frame)
   // expose a tiny hook for automated tests
-  window.__museum = { go, stops, hit: () => focus, camera, view, openPitch, trip: () => trip, walkable }
+  window.__museum = { go, stops, hit: () => focus, camera, view, openPitch, trip: () => trip, walkable, exhibit }
 }
 dlg.addEventListener('close', () => { paint(guestName); $('body').replaceChildren() })

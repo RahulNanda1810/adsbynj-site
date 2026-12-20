@@ -102,6 +102,24 @@ Its source lives in `museum/`:
 - `npm run build:museum` — bundles and minifies into `public/museum` (commit the output; Vercel serves it as-is)
 - `npm run test:museum` — checks the tour path, exhibit placement and the enquiry payload
 
-Guest Wall enquiries are sent to `/api/enquiry`, so they land in the same Google Sheet and trigger the same
-studio notice to hello@adsbynj.in and confirmation email as the contact form. If the request fails, visitors are
-offered a pre-filled email to hello@adsbynj.in instead.
+### "Your brand next?" enquiry (Guest Wall)
+
+`museum/src/exhibit/` is the museum's enquiry experience: a private, temporary live brand preview (Three.js) next
+to a two-step enquiry form. It never publishes anything in the museum.
+
+- **Brand detection** — `POST /api/brand-preview { url }` (`src/app/api/brand-preview/route.ts`) fetches the visitor's
+  homepage server-side and reads Open Graph tags, JSON-LD Organization data, logo/icon links, theme colours and
+  social links (`src/lib/brand-extract.ts`). Images come back as data URLs after their bytes are checked; SVGs are
+  made inert. Colours not declared by the site are read from the logo's pixels in the browser. Nothing is stored.
+- **Security** — `src/lib/safe-fetch.ts`: http/https on standard ports only, no credentials, blocks localhost,
+  private/link-local/CGNAT/metadata addresses (checked on every DNS answer at connect time and on every redirect,
+  max 4), 8 s page / 5–6 s image timeouts, 1.5 MB page and 0.6–0.9 MB image caps; 12 lookups/min per IP.
+- **Enquiries** go to `/api/enquiry` with `source: "museum"`: same Google Sheet (new **Source** and **Brand details**
+  columns), studio notice to hello@adsbynj.in with every detail and a timestamp, confirmation email to the visitor.
+  The endpoint also rate-limits (6 per 10 min per IP), ignores instant bot submissions and drops duplicates.
+- **Screenshots (optional)** — set `BRAND_SCREENSHOT_PROVIDER=microlink` to add a homepage screenshot to the preview
+  via Microlink's free API (no key; about 50 requests/day; the visitor's website address is sent to Microlink).
+  Without it, the site's own social image is used in the floating browser when there is one.
+
+After pulling this change, update the Apps Script (`google-apps-script/enquiries.gs`) as a new deployment version and
+add **Source** and **Brand details** headers to the next empty columns of the sheet.
