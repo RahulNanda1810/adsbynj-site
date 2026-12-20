@@ -369,6 +369,7 @@ export function createExhibit({ onOpen = () => {}, onClose = () => {}, onBrandNa
         if (out.errors.company || out.errors.referenceUrl) goStep(1)
         formErr.textContent = 'Please check the highlighted details.'
       } else if (res.status === 429) formErr.textContent = 'Too many enquiries from this connection. Please try again in a few minutes.'
+      else if (res.status === 503 && out?.error === 'not-configured') formErr.innerHTML = `Enquiries aren't connected on this version of the site yet. Please email <a href="mailto:${STUDIO}">${STUDIO}</a>.`
       else formErr.innerHTML = `Sorry — we couldn't send that just now. Please try again, or email <a href="mailto:${STUDIO}">${STUDIO}</a>.`
     } catch {
       formErr.innerHTML = `You seem to be offline. Please try again, or email <a href="mailto:${STUDIO}">${STUDIO}</a>.`

@@ -76,6 +76,7 @@
 .ex-opt{font:500 11px var(--sans);color:rgba(23,23,23,.45);margin-left:6px}
 .ex-control{position:relative}
 #exhibit .ex-control :is(input,select,textarea){display:block;width:100%;margin:0;border:0;border-bottom:1.5px solid var(--line);border-radius:0;background:transparent;padding:9px 0 11px;font:500 18px/1.35 var(--sans);color:var(--ink);outline:none;box-shadow:none;transition:border-color .3s}
+#exhibit .ex-control :is(input,textarea,select):-webkit-autofill{-webkit-box-shadow:0 0 0 60px var(--ivory) inset;-webkit-text-fill-color:var(--ink);caret-color:var(--ink);transition:background-color 9999s}
 #exhibit .ex-control textarea{resize:vertical;min-height:84px;font-size:17px}
 #exhibit .ex-control select{appearance:none;-webkit-appearance:none;cursor:pointer;padding-right:26px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23171717' stroke-width='1.6'/%3E%3C/svg%3E") right 4px center/12px 8px no-repeat}
 #exhibit .ex-control select:invalid,#exhibit .ex-control select option[value=""]{color:rgba(23,23,23,.45)}
