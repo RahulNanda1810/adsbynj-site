@@ -6,13 +6,16 @@ import { projects, getProject } from "@/data/projects"
 import { Reveal } from "@/components/reveal"
 import { Stroke } from "@/components/stroke"
 import { CTA } from "@/components/cta"
+import { ClientCase } from "@/components/case/client-case"
 
 type Params = { params: Promise<{ slug: string }> }
 
 export function generateStaticParams() { return projects.map((p) => ({ slug: p.slug })) }
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const p = getProject((await params).slug)
-  return p ? { title: `${p.name} — ${p.industry}`, description: p.summary, openGraph: { images: [p.hero.src] } } : {}
+  if (!p) return {}
+  const title = p.kind === "client" ? `${p.name} website — case study` : `${p.name} — ${p.industry} (concept)`
+  return { title, description: p.summary, alternates: { canonical: `/work/${p.slug}` }, openGraph: { title, description: p.summary, images: [p.hero.src] } }
 }
 
 export default async function CaseStudy({ params }: Params) {
@@ -21,7 +24,8 @@ export default async function CaseStudy({ params }: Params) {
   if (!p) notFound()
   const idx = projects.findIndex((x) => x.slug === p.slug)
   const next = projects[(idx + 1) % projects.length]
-  const related = projects.filter((x) => x.slug !== p.slug && (x.industrySlug === p.industrySlug || x.services.some((s) => p.services.includes(s)))).slice(0, 2)
+  if (p.kind === "client") return <ClientCase p={p} next={next} />
+  const related = projects.filter((x) => x.kind === "concept" && x.slug !== p.slug && (x.industrySlug === p.industrySlug || x.services.some((s) => p.services.includes(s)))).slice(0, 2)
 
   return (
     <>
@@ -29,8 +33,8 @@ export default async function CaseStudy({ params }: Params) {
       <header className="relative isolate overflow-hidden pt-[var(--nav-h)]" style={{ background: p.theme.bg, color: p.theme.fg }}>
         <div className="wrap grid min-h-[92svh] grid-cols-12 gap-x-4 pb-12 pt-10">
           <div className="cq col-span-12 flex flex-col justify-end md:col-span-6">
-            <Link href="/work" className="link-u mb-10 inline-block text-sm font-semibold opacity-80">← All work</Link>
-            <p className="eyebrow on-color mb-5">{p.industry} · {p.year}</p>
+            <Link href="/work#concept-lab" className="link-u mb-10 inline-block text-sm font-semibold opacity-80">← Concept Lab</Link>
+            <p className="eyebrow on-color mb-5">Concept Lab · {p.industry} · {p.year}</p>
             <Reveal kind="lines"><h1 className="display h-fit-lg"><span className="mask"><span>{p.mark}</span></span></h1></Reveal>
             <p className="serif-i mt-4 text-[clamp(1.6rem,3vw,2.8rem)]">{p.tagline}</p>
             <ul className="mt-8 flex flex-wrap gap-2">

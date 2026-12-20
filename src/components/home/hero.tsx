@@ -4,10 +4,10 @@ import Image from "next/image"
 import Link from "next/link"
 import { gsap } from "gsap"
 import { motionOff } from "@/components/motion"
-import { projects } from "@/data/projects"
+import { getProject } from "@/data/projects"
 import { Magnetic } from "@/components/magnetic"
 
-const hero = projects[0]
+const hero = getProject("sexsea")!
 
 /**
  * Hero, framed like the reference: a compact sentence-case headline on the left,
@@ -68,7 +68,7 @@ export function Hero() {
 
       <div className="wrap relative z-10 grid min-h-[100svh] grid-cols-12 gap-x-4 pb-14 pt-[calc(var(--nav-h)+2.5rem)] md:pt-[calc(var(--nav-h)+4rem)]">
         <div className="cq col-span-12 flex flex-col justify-center md:col-span-7 lg:col-span-6">
-          <p className="h-meta mono mb-8 text-[.72rem] font-semibold">Creative / Branding / Advertising / Digital <span className="ml-3 inline-block h-px w-10 translate-y-[-3px] bg-[var(--line)]" /></p>
+          <p className="h-meta mono mb-8 text-[.72rem] font-semibold">Web Development / Branding / Creative / Content <span className="ml-3 inline-block h-px w-10 translate-y-[-3px] bg-[var(--line)]" /></p>
 
           <div className="relative">
             <svg className="h-scribble pointer-events-none absolute left-[50%] top-[-6%] z-0 h-[62%] w-[58%]" viewBox="0 0 400 240" fill="none" aria-hidden="true">
@@ -85,7 +85,7 @@ export function Hero() {
             </h1>
           </div>
 
-          <p className="h-meta mt-9 max-w-[24rem] text-[1.05rem] leading-[1.45] md:text-[1.15rem]">A multidisciplinary creative company that builds, grows and transforms brands across every touchpoint.</p>
+          <p className="h-meta mt-9 max-w-[24rem] text-[1.05rem] leading-[1.45] md:text-[1.15rem]">An independent creative and technology studio building distinctive websites, brand identities and digital experiences for ambitious businesses.</p>
 
           <div className="h-meta mt-9 flex flex-wrap items-center gap-6">
             <Magnetic>
@@ -96,9 +96,10 @@ export function Hero() {
                 See our work
               </Link>
             </Magnetic>
-            <Link href={`/work/${hero.slug}`} className="group flex items-center gap-3 rounded-full border border-[color:var(--line)] py-2.5 pl-3 pr-4 text-sm font-semibold transition-colors hover:border-ink" data-cursor="Play">
-              <span className="grid h-7 w-7 place-items-center rounded-full border border-current"><svg width="9" height="9" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><path d="M2 1l9 5-9 5z" /></svg></span>
-              Play Showreel <span className="mono opacity-50">01:28</span>
+            {/* Swap back to a "Play showreel" link once an original agency showreel exists. */}
+            <Link href="/contact" className="group flex items-center gap-3 rounded-full border border-[color:var(--line)] py-2.5 pl-3 pr-4 text-sm font-semibold transition-colors hover:border-ink" data-cursor="Quote">
+              <span className="grid h-7 w-7 place-items-center rounded-full border border-current"><svg width="10" height="10" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M3 13L13 3M5 3h8v8" /></svg></span>
+              Get a Quote
             </Link>
           </div>
         </div>
@@ -107,7 +108,7 @@ export function Hero() {
         <div className="col-span-12 mt-10 md:hidden">
           <div className="relative overflow-hidden rounded-[8px] bg-red">
             <Image src={hero.hero.src} alt={hero.hero.alt} width={hero.hero.w} height={hero.hero.h} priority sizes="100vw" className="w-full" />
-            <span className="absolute bottom-3 left-3 rounded-full bg-cream px-3 py-1.5 text-[.65rem] font-semibold uppercase tracking-[.14em] text-ink">{hero.mark} · Beauty campaign</span>
+            <span className="absolute bottom-3 left-3 rounded-full bg-cream px-3 py-1.5 text-[.65rem] font-semibold uppercase tracking-[.14em] text-ink">{hero.mark} · Concept Lab</span>
           </div>
         </div>
       </div>

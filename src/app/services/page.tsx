@@ -5,21 +5,25 @@ import { CTA } from "@/components/cta"
 import { Ticker } from "@/components/ticker"
 import { services } from "@/data/services"
 
-export const metadata: Metadata = { title: "Services", description: "Branding, complete websites, Instagram handling, social media branding, creatives, films, ads and more — everything a brand needs." }
+export const metadata: Metadata = {
+  title: "Services — websites, branding, creative, video & social",
+  description: "Website development, brand identity, creative design, video editing & motion, social media and digital experiences from ADSBYNJ, an independent studio in Chennai.",
+  alternates: { canonical: "/services" },
+}
 
 export default function ServicesPage() {
-  const everything = ["Pitch decks", "Email design", "Menus", "Business cards", "Signage", "Merch", "Event branding", "Profile optimisation", "Hashtag & SEO", "Trend edits", "UGC direction", "Newsletters", "AR filters", "3D renders", "Voiceover", "Packaging"]
+  const everything = ["Pitch decks", "Email design", "Menus", "Business cards", "Brochures", "Profile optimisation", "SEO basics", "Trend edits", "Newsletters", "3D renders", "Packaging graphics", "Website care"]
   return (
     <>
       <PageHead
-        eyebrow="Services" count="09"
-        title={<><span className="mask"><span>A complete</span></span><span className="mask"><span>creative <em className="serif-i text-red">ecosystem.</em></span></span></>}
-        lede="Whatever you want to promote, we make everything for it: the brand, the complete website, Instagram handling and social media branding, the creatives, the content and the campaigns. One team, from idea to impact."
+        eyebrow="Services" count={`0${services.length}`}
+        title={<><span className="mask"><span>Design, build</span></span><span className="mask"><span>and <em className="serif-i text-red">create.</em></span></span></>}
+        lede="Six focused services that bring design, development and content together — so your website, brand and social presence look and work like one business."
       />
-      <Ticker items={["Branding", "Websites", "Social Media", "Instagram", "Creatives", "Content", "Ads", "Films"]} />
+      <Ticker items={["Websites", "Branding", "Creatives", "Reels", "Social Media", "3D", "AI Integrations"]} />
       <section className="wrap py-16">
         <div className="grid grid-cols-1 gap-4 md:grid-cols-12">
-          {services.map((s, i) => <ServiceCard key={s.slug} s={s} className={["md:col-span-6", "md:col-span-3", "md:col-span-3", "md:col-span-4", "md:col-span-4", "md:col-span-4", "md:col-span-5", "md:col-span-3", "md:col-span-4"][i]} tall={i === 0} />)}
+          {services.map((s, i) => <ServiceCard key={s.slug} s={s} className={["md:col-span-6", "md:col-span-3", "md:col-span-3", "md:col-span-4", "md:col-span-4", "md:col-span-4"][i]} tall={i === 0} />)}
         </div>
       </section>
       <section className="wrap pb-24">

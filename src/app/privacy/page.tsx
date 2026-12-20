@@ -17,7 +17,7 @@ export default function Privacy() {
         <h2>Retention & your rights</h2>
         <p>Enquiry data is kept for as long as needed to handle the conversation and then deleted on request. Email <a href={`mailto:${site.email}`}>{site.email}</a> to access, correct or erase anything we hold about you.</p>
         <h2>Portfolio content</h2>
-        <p>Projects shown on this site are speculative concept work created by ADSBYNJ. Brand names used in them are fictional.</p>
+        <p>Projects in the Concept Lab are speculative work created by ADSBYNJ, and the brand names used in them are fictional. Client projects are real engagements and are labelled as client work.</p>
       </section>
     </>
   )

@@ -2,17 +2,17 @@
 import { useMemo, useState } from "react"
 import Image from "next/image"
 import Link from "next/link"
-import { projects, workCategories, projectMatchesFilter } from "@/data/projects"
+import { workCategories, projectMatchesFilter, type Project } from "@/data/projects"
 
 /** Filterable, searchable project index with varied card sizes. */
-export function WorkGrid() {
+export function WorkGrid({ items, label = "project" }: { items: Project[]; label?: string }) {
   const [f, setF] = useState<string>("All")
   const [q, setQ] = useState("")
-  const list = useMemo(() => projects.filter((p) => projectMatchesFilter(p, f) && (q.trim() === "" || `${p.name} ${p.industry} ${p.services.join(" ")} ${p.tagline}`.toLowerCase().includes(q.toLowerCase()))), [f, q])
+  const list = useMemo(() => items.filter((p) => projectMatchesFilter(p, f) && (q.trim() === "" || `${p.name} ${p.industry} ${p.services.join(" ")} ${p.tagline}`.toLowerCase().includes(q.toLowerCase()))), [items, f, q])
   const sizes = ["md:col-span-7 aspect-[5/4]", "md:col-span-5 aspect-[4/5]", "md:col-span-4 aspect-square", "md:col-span-4 aspect-[4/5]", "md:col-span-4 aspect-square"]
 
   return (
-    <section className="wrap pb-24">
+    <div>
       <div className="flex flex-col gap-5 border-y border-[color:var(--line)] py-5 md:flex-row md:items-center md:justify-between">
         <div className="flex flex-wrap gap-2" role="group" aria-label="Filter by category">
           {workCategories.map((c) => (
@@ -26,7 +26,7 @@ export function WorkGrid() {
         </label>
       </div>
 
-      <p className="mono mt-6 opacity-60" aria-live="polite">{list.length} project{list.length === 1 ? "" : "s"}</p>
+      <p className="mono mt-6 opacity-60" aria-live="polite">{list.length} {label}{list.length === 1 ? "" : "s"}</p>
 
       <div className="mt-6 grid grid-cols-12 gap-x-4 gap-y-12">
         {list.map((p, i) => (
@@ -35,7 +35,7 @@ export function WorkGrid() {
               <div className={`card-img relative w-full ${sizes[i % sizes.length].split(" ")[1]}`} style={{ background: p.theme.bg }}>
                 <Image src={p.hero.src} alt={p.hero.alt} fill sizes="(max-width:768px) 100vw, 50vw" className="object-cover" />
                 <Image src={p.secondary.src} alt="" aria-hidden="true" fill sizes="(max-width:768px) 100vw, 50vw" className="object-cover opacity-0 transition-opacity duration-700 group-hover:opacity-100" />
-                <span className="tag solid absolute left-4 top-4 border-cream bg-cream text-ink">{p.industry}</span>
+                <span className="absolute left-4 top-4 flex gap-2"><span className="tag solid border-cream bg-cream text-ink">{p.industry}</span><span className="tag solid border-ink bg-ink text-cream">Concept</span></span>
               </div>
               <div className="mt-4 flex items-start justify-between gap-4">
                 <div>
@@ -49,6 +49,6 @@ export function WorkGrid() {
         ))}
         {list.length === 0 && <p className="col-span-12 py-20 text-center opacity-60">Nothing matches that yet — try another category or clear the search.</p>}
       </div>
-    </section>
+    </div>
   )
 }

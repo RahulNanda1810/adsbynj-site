@@ -3,15 +3,15 @@ import { services } from "@/data/services"
 import { ServiceCard } from "@/components/service-card"
 import { Reveal } from "@/components/reveal"
 
-/** Nine capability cards in an asymmetric desktop arrangement; a swipeable row on mobile. */
+/** Six capability cards in an asymmetric desktop arrangement; a swipeable row on mobile. */
 export function Services() {
-  const span = ["md:col-span-5 md:row-span-2", "md:col-span-4", "md:col-span-3", "md:col-span-4", "md:col-span-3", "md:col-span-4", "md:col-span-3", "md:col-span-5", "md:col-span-4"]
+  const span = ["md:col-span-5", "md:col-span-4", "md:col-span-3", "md:col-span-3", "md:col-span-4", "md:col-span-5"]
   return (
     <section className="sec" aria-labelledby="svc-h">
       <div className="wrap">
         <div className="grid grid-cols-12 gap-x-4 gap-y-6">
           <div className="col-span-12 lg:col-span-7">
-            <p className="eyebrow mb-5">Our services <span className="mono opacity-60">(09)</span></p>
+            <p className="eyebrow mb-5">Our services <span className="mono opacity-60">(0{services.length})</span></p>
             <Reveal kind="lines">
               <h2 id="svc-h" className="display h-md">
                 <span className="mask"><span>Everything your</span></span>
@@ -21,7 +21,7 @@ export function Services() {
             </Reveal>
           </div>
           <Reveal className="col-span-12 self-end lg:col-span-4 lg:col-start-9" delay={.15}>
-            <p className="lede">You bring the thing you want to promote. We make all of it — the brand, the complete website, Instagram handling, social media branding, creatives, films, ads. One studio, the whole package.</p>
+            <p className="lede">Websites, brand identities, creatives, video and social content — designed and built by one studio, so everything looks and works like one business.</p>
             <Link href="/services" className="btn ghost mt-6">Explore all services <span className="arw">↗</span></Link>
           </Reveal>
         </div>

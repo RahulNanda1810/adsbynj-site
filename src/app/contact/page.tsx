@@ -3,8 +3,13 @@ import { ContactForm } from "@/components/contact-form"
 import { site } from "@/data/site"
 import { Reveal } from "@/components/reveal"
 import { Stroke } from "@/components/stroke"
+import { QuickContact } from "@/components/quick-contact"
 
-export const metadata: Metadata = { title: "Let's create", description: "Start a project with ADSBYNJ." }
+export const metadata: Metadata = {
+  title: "Get a quote — start a project",
+  description: "Tell ADSBYNJ about your website, branding, video or social media project. Get a reply within two working days, or WhatsApp us and book a discovery call.",
+  alternates: { canonical: "/contact" },
+}
 
 export default function ContactPage() {
   return (
@@ -17,9 +22,10 @@ export default function ContactPage() {
             <Stroke className="mt-4 h-12 w-48" />
           </div>
           <div className="col-span-12 self-end text-sm lg:col-span-4 lg:col-start-9">
-            <p className="lede">Tell us what you want to promote. We&apos;ll come back within two working days with questions, a point of view and a next step.</p>
+            <p className="lede">Tell us what you need. We&apos;ll come back within two working days with questions, a point of view and a next step.</p>
+            <QuickContact className="mt-6" />
             <p className="mt-6"><span className="mono opacity-50">Email</span><br /><a className="link-u text-lg font-semibold" href={`mailto:${site.email}`}>{site.email}</a></p>
-            <p className="mt-4"><span className="mono opacity-50">Studio</span><br />Chennai, India · working everywhere</p>
+            <p className="mt-4"><span className="mono opacity-50">Based in</span><br />Chennai, India · working with clients everywhere</p>
             <ul className="mt-4 flex gap-4">{site.social.map((s) => <li key={s.label}><a className="link-u font-medium" href={s.href} target="_blank" rel="noreferrer">{s.label}</a></li>)}</ul>
           </div>
         </div>

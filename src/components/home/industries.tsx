@@ -56,7 +56,7 @@ export function Industries() {
             </div>
             <div className="mt-6 flex flex-wrap items-center justify-between gap-4">
               <p className="max-w-md text-sm leading-relaxed opacity-80">{ind.intro}</p>
-              <div className="flex items-center gap-3">
+              <div className="flex flex-wrap items-center gap-3">
                 {related.map((p) => (
                   <Link key={p.slug} href={`/work/${p.slug}`} className="tag border-current hover:bg-current/10">{p.mark}</Link>
                 ))}

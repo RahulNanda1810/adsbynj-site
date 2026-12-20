@@ -63,7 +63,7 @@ export default async function IndustryPage({ params }: Params) {
               {related.map((p) => p && (
                 <Link key={p.slug} href={`/work/${p.slug}`} className="group col-span-12 md:col-span-6" data-cursor="View">
                   <div className="card-img relative aspect-[5/4]"><Image src={p.hero.src} alt={p.hero.alt} fill sizes="50vw" className="object-cover" /></div>
-                  <div className="mt-3 flex items-baseline justify-between"><h3 className="display text-3xl">{p.mark}</h3><span className="text-sm opacity-70">{p.services.join(" / ")}</span></div>
+                  <div className="mt-3 flex items-baseline justify-between"><h3 className="display text-3xl">{p.mark}</h3><span className="text-sm opacity-70">{p.live?.category ?? `Concept Lab · ${p.services.join(" / ")}`}</span></div>
                 </Link>
               ))}
             </div>
