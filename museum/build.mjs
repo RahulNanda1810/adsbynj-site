@@ -13,6 +13,7 @@ const args = [
   path.join(here, 'src', 'main.js'),
   '--bundle', '--format=esm', '--minify', '--target=es2022', '--legal-comments=eof',
   `--alias:three=${path.join(here, 'vendor', 'three.module.js')}`,
+  `--alias:@=${path.join(here, '..', 'src')}`,
   `--outfile=${path.join(out, 'main.js')}`,
 ]
 
@@ -20,6 +21,7 @@ fs.rmSync(out, { recursive: true, force: true })
 fs.mkdirSync(path.join(out, 'img'), { recursive: true })
 execFileSync(esbuild, esbuild === 'npx' ? ['--yes', 'esbuild@0.28', ...args] : args, { stdio: 'inherit' })
 fs.copyFileSync(path.join(here, 'src', 'index.html'), path.join(out, 'index.html'))
+fs.copyFileSync(path.join(here, 'src', 'exhibit.css'), path.join(out, 'exhibit.css'))
 for (const f of fs.readdirSync(path.join(here, 'src', 'img'))) fs.copyFileSync(path.join(here, 'src', 'img', f), path.join(out, 'img', f))
 fs.copyFileSync(path.join(here, 'vendor', 'LICENSE'), path.join(out, 'THREE-LICENSE.txt'))
 console.log('Museum built to public/museum')

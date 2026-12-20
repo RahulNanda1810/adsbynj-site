@@ -5,7 +5,6 @@ import fs from 'node:fs'
 import assert from 'node:assert/strict'
 import * as T from './vendor/three.module.js'
 import { Reflector } from './vendor/Reflector.js'
-import { toEnquiry, check, draft, goals } from './src/enquiry.js'
 
 const code = fs.readFileSync(new URL('./src/main.js', import.meta.url), 'utf8').replaceAll('Math.PI', String(Math.PI))
 const stops = JSON.parse(code.match(/const stops = (\[.*\])\n/)[1])
@@ -23,14 +22,9 @@ for (const [i, x, z] of panels) {
 assert(new Reflector(new T.PlaneGeometry()).isMesh)
 assert(!/function pitch\(|\bpitch\('Guided tour'\)/.test(code), 'tour end must call openPitch, not the camera pitch number')
 
-const e = toEnquiry({ brand: 'A&B + Co', name: 'Sam Test', email: 'sam@example.com', goal: goals[2].label, story: 'We make things. https://example.com/?x=1&y=2', source: 'Guest wall' })
-assert.deepEqual(e.services, ['Website Development', 'Creative Design'])
-assert.equal(e.company, 'A&B + Co'); assert.equal(e.referenceUrl, 'https://example.com/?x=1&y=2')
-assert(e.description.length >= 20 && e.description.includes('Guest wall'))
-assert.equal(e.budget, "Let's discuss"); assert.equal(e.timeline, 'Flexible'); assert.equal(e.contactMethod, 'Email')
-assert.deepEqual(check(e), {})
-assert(check({ ...e, email: 'nope' }).email)
-const link = new URL(draft('A&B + Co', 'a featured spot', 'https://example.com/?x=1&y=2', 'Guest wall'))
-assert.equal(link.pathname, 'hello@adsbynj.in')
-assert.equal(link.searchParams.get('subject'), 'Museum enquiry — A&B + Co')
-console.log('Museum: tour path, six exhibits, Three.js imports and Guest Wall enquiries OK')
+// Guest Wall copy: an agency portfolio, never a paid placement
+const all = [code, fs.readFileSync(new URL('./src/index.html', import.meta.url), 'utf8'), ...fs.readdirSync(new URL('./src/exhibit/', import.meta.url)).map((f) => fs.readFileSync(new URL('./src/exhibit/' + f, import.meta.url), 'utf8'))].join('\n')
+for (const banned of ['Exhibit your brand', 'Pitch your exhibit', 'Museum feature', 'museum listing', 'Sponsored exhibition', 'Paid gallery placement', 'Museum advertising', 'featured spot']) assert(!all.toLowerCase().includes(banned.toLowerCase()), 'banned copy: ' + banned)
+for (const copy of ['Your brand next? ↗', 'Imagine your brand here ↗', 'Every great brand starts with a conversation.', 'belongs here.', "Let's create together", 'Great things', 'start here.']) assert(all.includes(copy), 'missing copy: ' + copy)
+assert(!/mailto:[^'"`]*\?subject/.test(all), 'mailto is not the primary submission path')
+console.log('Museum: tour path, six exhibits, Three.js imports and enquiry copy OK')
